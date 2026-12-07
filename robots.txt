@@ -1,5 +1,0 @@
-# 
-User-agent: *
-Disallow: 
-Disallow: /cgi-bin/
-Sitemap: https://mogogo22.github.io/MOGOGO/
