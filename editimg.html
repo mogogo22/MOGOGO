@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>EDIT IMG - MOHAND WORLD</title>
+<link rel="icon" href="img/Ya5utK8.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d14;--p:#15151f;--p2:#1e1e2c;--ln:#ffffff16;--tx:#e8ecff;--mu:#8e95b5;--a:#a855f7;--b:#2a9df4;--g:linear-gradient(135deg,#a855f7,#2a9df4)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:none;user-select:none}
+button,select,input,textarea{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--b);outline-offset:1px}
+.top{display:flex;align-items:center;gap:8px 14px;padding:8px 12px;background:var(--p);border-bottom:1px solid var(--ln);flex-shrink:0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900}
+.brand img{width:30px;height:30px;border-radius:8px}
+.brand span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tb{display:flex;gap:6px 14px;flex-wrap:wrap;margin-inline:auto}
+.grp{display:flex;gap:4px}
+.btn{background:var(--p2);border:1px solid var(--ln);border-radius:9px;padding:6px 11px;font:700 13px Cairo,sans-serif;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn:hover{border-color:var(--a)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.pri{background:var(--g);border:0;color:#fff}
+.back{font-weight:800;font-size:13px;color:var(--mu);text-decoration:none}
+.back:hover{color:#fff}
+#zl{min-width:48px;text-align:center;font-weight:800;font-size:13px;align-self:center;color:var(--mu)}
+.land{flex:1;display:grid;place-items:center;padding:20px;overflow:auto}
+.land .box{max-width:560px;width:100%;text-align:center}
+.land h1{font-size:clamp(26px,5vw,38px);font-weight:900}
+.land h1 span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.land p{color:var(--mu);margin-top:6px}
+.drop{margin:24px 0 14px;padding:46px 20px;border:2px dashed #a855f777;border-radius:20px;background:#a855f70d;cursor:pointer;transition:.25s;display:block}
+.drop:hover,.drop.on{border-color:var(--a);background:#a855f722;transform:translateY(-2px)}
+.drop b{display:block;font-size:42px}
+.drop strong{display:block;font-size:17px;color:#c084fc}
+.drop small{color:var(--mu)}
+.ws{flex:1;min-height:0;display:grid;grid-template-columns:56px minmax(0,1fr) 300px;direction:ltr}
+.ws[hidden],.land[hidden]{display:none}
+.tools{background:var(--p);border-right:1px solid var(--ln);overflow-y:auto;padding:6px 0;direction:rtl}
+.tl{display:block;width:42px;height:42px;margin:3px auto;border-radius:11px;border:1px solid transparent;background:none;font-size:19px;cursor:pointer;transition:.15s}
+.tl:hover{background:var(--p2)}
+.tl.on{background:var(--g);box-shadow:0 4px 14px #a855f755}
+.sw{position:relative;width:42px;height:48px;margin:10px auto 4px}
+.sw input{position:absolute;width:26px;height:26px;border:2px solid #fff;border-radius:6px;padding:0;background:none;cursor:pointer}
+#cfg{top:0;left:0;z-index:1}#cbg{bottom:0;right:0}
+.sm{display:flex;justify-content:center;gap:2px}.sm button{background:none;border:0;cursor:pointer;font-size:14px}
+.vp{position:relative;overflow:hidden;background:#09090f;touch-action:none;cursor:crosshair}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;background:repeating-conic-gradient(#3a3a48 0 25%,#2b2b37 0 50%) 0 0/16px 16px;box-shadow:0 0 0 1px #fff2,0 20px 60px #000a}
+.stage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#ov{pointer-events:none}
+.stage.px canvas{image-rendering:pixelated}
+.cur{position:absolute;pointer-events:none;border:1px solid #fff;box-shadow:0 0 0 1px #000;border-radius:50%;transform:translate(-50%,-50%);display:none;z-index:3}
+.side{background:var(--p);border-left:1px solid var(--ln);overflow-y:auto;direction:rtl}
+details{border-bottom:1px solid var(--ln)}
+summary{padding:11px 14px;font-weight:800;font-size:13px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";color:var(--mu);transition:.2s}
+details[open] summary::after{transform:rotate(180deg)}
+.pb{padding:4px 14px 14px}
+.sl{display:block;margin-bottom:10px;font-size:12px;font-weight:700;color:var(--mu)}
+.sl span{display:flex;justify-content:space-between}
+.sl b{color:var(--a)}
+input[type=range]{width:100%;accent-color:var(--a);height:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.presets .btn{padding:6px 4px;font-size:12px}
+.hint{color:var(--mu);font-size:12px;margin:6px 0}
+select,textarea,input[type=number]{width:100%;background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font:600 13px Cairo,sans-serif;outline:0;margin-top:4px;-webkit-user-select:text;user-select:text}
+select option{background:#15151f}
+textarea{resize:vertical}
+#layers{display:flex;flex-direction:column;gap:4px;max-height:230px;overflow-y:auto;margin-bottom:8px}
+.ly{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:9px;border:1px solid var(--ln);background:var(--p2);cursor:pointer;font-size:12px;font-weight:700}
+.ly.on{border-color:var(--a);background:#a855f722}
+.ly canvas{width:36px;height:36px;border-radius:5px;background:repeating-conic-gradient(#555 0 25%,#3a3a3a 0 50%) 0 0/8px 8px;flex-shrink:0}
+.ly span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eye{background:none;border:0;cursor:pointer;font-size:14px}
+.lbar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.lbar .btn{padding:5px 9px}
+.mdl{position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:16px}
+.mdl[hidden]{display:none}
+.mdl .box{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:20px;width:min(380px,100%);max-height:92vh;overflow:auto}
+.mdl h3{margin-bottom:12px}
+.mdl label{display:block;margin-bottom:10px;font-size:13px;font-weight:700}
+.mdl .row{display:flex;gap:8px;margin-top:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#1f1f2e;border:1px solid #a855f755;color:#e0c8ff;padding:10px 20px;border-radius:12px;font-weight:800;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.ws{grid-template-columns:50px minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,40vh)}.side{grid-column:1/-1;border-left:0;border-top:1px solid var(--ln)}.tl{width:38px;height:38px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><img src="img/Acartoonst.png" alt=""><span>EDIT IMG</span></div>
+  <div class="tb">
+    <div class="grp"><button class="btn" data-a="new">📄 جديد</button><button class="btn" data-a="open">📁 فتح</button><button class="btn" data-a="addimg">➕ صورة كطبقة</button></div>
+    <div class="grp"><button class="btn" id="undo" data-a="undo" disabled title="Ctrl+Z">↶</button><button class="btn" id="redo" data-a="redo" disabled title="Ctrl+Y">↷</button></div>
+    <div class="grp"><button class="btn" data-a="zout">−</button><span id="zl">100%</span><button class="btn" data-a="zin">+</button><button class="btn" data-a="fit">⤢</button></div>
+    <div class="grp"><button class="btn" data-a="flh" title="قلب أفقي للطبقة">⇄</button><button class="btn" data-a="flv" title="قلب رأسي للطبقة">⇅</button><button class="btn" data-a="rotl" title="تدوير الصورة">↺</button><button class="btn" data-a="rotr">↻</button><button class="btn" data-a="resize">📐 الحجم</button></div>
+    <button class="btn pri" data-a="export">⬇️ تصدير</button>
+  </div>
+  <a class="back" href="index.html">← القناة</a>
+</header>
+
+<div class="land" id="land">
+  <div class="box">
+    <h1>محرر <span>الصور</span> 🎨</h1>
+    <p>طبقات، فرش، تحديدات، فلاتر، وتصدير — كله في المتصفح</p>
+    <label class="drop" id="drop" for="fi"><b>🖼️</b><strong>اسحب صورة هنا أو اضغط للاختيار</strong><small>أو الصق صورة بـ Ctrl+V — PNG, JPG, WEBP</small></label>
+    <button class="btn" data-a="new">📄 ملف فاضي جديد</button>
+  </div>
+</div>
+
+<div class="ws" id="ws" hidden>
+  <aside class="tools" id="tools"></aside>
+  <main class="vp" id="vp">
+    <div class="stage" id="stage"><canvas id="cv"></canvas><canvas id="ov"></canvas></div>
+    <div class="cur" id="cur"></div>
+  </main>
+  <aside class="side">
+    <details open><summary>⚙️ خصائص الأداة</summary><div class="pb" id="opts"></div></details>
+    <details><summary>🎛️ تعديلات وفلاتر</summary><div class="pb" id="adj"></div></details>
+    <details open><summary>🗂️ الطبقات</summary><div class="pb">
+      <div class="lbar">
+        <button class="btn" data-a="ladd" title="طبقة جديدة">➕</button><button class="btn" data-a="ldup" title="نسخ (Ctrl+J)">📄</button><button class="btn" data-a="ldel" title="حذف">🗑️</button>
+        <button class="btn" data-a="lup" title="لفوق">⬆️</button><button class="btn" data-a="ldn" title="لتحت">⬇️</button><button class="btn" data-a="lmerge" title="دمج مع اللي تحتها (Ctrl+E)">⤵️</button>
+      </div>
+      <div id="layers"></div>
+      <label class="sl"><span>الشفافية<em><b id="lopv">100</b>%</em></span><input type="range" id="lop" min="0" max="100" value="100"></label>
+      <label class="sl">وضع الدمج
+        <select id="lbl">
+          <option value="source-over">عادي</option><option value="multiply">Multiply</option><option value="screen">Screen</option><option value="overlay">Overlay</option><option value="darken">Darken</option><option value="lighten">Lighten</option><option value="color-dodge">Color Dodge</option><option value="color-burn">Color Burn</option><option value="hard-light">Hard Light</option><option value="soft-light">Soft Light</option><option value="difference">Difference</option><option value="exclusion">Exclusion</option><option value="hue">Hue</option><option value="saturation">Saturation</option><option value="color">Color</option><option value="luminosity">Luminosity</option>
+        </select>
+      </label>
+    </div></details>
+  </aside>
+</div>
+
+<input type="file" id="fi" accept="image/*" hidden>
+<div class="mdl" id="mdl" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); return c; };
+const clone = c => { const n = mk(c.width, c.height); n.getContext('2d').drawImage(c, 0, 0); return n; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const rgb = h => { h = h.replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16, n >> 8 & 255, n & 255]; };
+const hexA = (h, a) => { const [r, g, b] = rgb(h); return `rgba(${r},${g},${b},${a})`; };
+const cv = $('#cv'), ov = $('#ov'), cx = cv.getContext('2d'), ox = ov.getContext('2d'), vp = $('#vp'), stage = $('#stage'), cur = $('#cur');
+const FILT = 'filter' in CanvasRenderingContext2D.prototype;
+
+let doc = null, tool = 'move', fg = '#ffffff', bg = '#000000', z = 1, px = 0, py = 0, sel = null, cropR = null, prev = null;
+let hist = [], hi = -1, uid = 1, space = false, D = null, gl = null, dash = 0, fmode = 'doc';
+const o = { size: 40, hard: 60, op: 100, tol: 32, gm: 'fb', txt: '', font: 'Cairo', fs: 72, bold: 1 };
+const A0 = { b: 0, c: 0, s: 0, h: 0, bl: 0, v: 0, gray: 0, sep: 0, inv: 0 };
+let A = { ...A0 };
+const act = () => doc.layers[doc.ai];
+const L = (name, c) => ({ id: uid++, name, c, vis: true, op: 1, bl: 'source-over' });
+let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200); };
+
+/* ---------- العرض ---------- */
+function comp(k, live) {
+  k.clearRect(0, 0, doc.w, doc.h);
+  doc.layers.forEach(l => {
+    if (!l.vis) return;
+    k.globalAlpha = l.op; k.globalCompositeOperation = l.bl;
+    const s = (live && l === act() && prev) ? prev : l.c;
+    k.drawImage(s, l.mv ? l.mv.x : 0, l.mv ? l.mv.y : 0);
+  });
+  k.globalAlpha = 1; k.globalCompositeOperation = 'source-over';
+}
+const draw = () => { if (doc) comp(cx, true); };
+let rq = 0; const render = () => { rq || (rq = requestAnimationFrame(() => { rq = 0; draw(); })); };
+function sizeCv() { cv.width = ov.width = doc.w; cv.height = ov.height = doc.h; stage.style.width = doc.w + 'px'; stage.style.height = doc.h + 'px'; }
+function view() { stage.style.transform = `translate(${px}px,${py}px) scale(${z})`; stage.classList.toggle('px', z >= 3); $('#zl').textContent = Math.round(z * 100) + '%'; drawOv(); }
+function fit() { const r = vp.getBoundingClientRect(); z = Math.max(.02, Math.min((r.width - 40) / doc.w, (r.height - 40) / doc.h, 1)); px = (r.width - doc.w * z) / 2; py = (r.height - doc.h * z) / 2; view(); }
+function zoomAt(x, y, f) { const r = vp.getBoundingClientRect(), mx = x - r.left, my = y - r.top, nz = clamp(z * f, .02, 32); px = mx - (mx - px) * nz / z; py = my - (my - py) * nz / z; z = nz; view(); }
+const zoomC = f => { const r = vp.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, f); };
+
+/* ---------- التحديد + الأوفرلاي ---------- */
+function selPath(c, s = sel) {
+  c.beginPath();
+  if (s.k === 'r') c.rect(s.x, s.y, s.w, s.h);
+  else if (s.k === 'e') c.ellipse(s.x + s.w / 2, s.y + s.h / 2, Math.max(.1, s.w / 2), Math.max(.1, s.h / 2), 0, 0, 7);
+  else { s.p.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); }
+}
+function drawOv() {
+  if (!doc) return;
+  ox.clearRect(0, 0, doc.w, doc.h); const lw = 1 / z; ox.lineWidth = lw;
+  if (sel) { selPath(ox); ox.setLineDash([]); ox.strokeStyle = '#fff'; ox.stroke(); ox.setLineDash([5 * lw, 5 * lw]); ox.lineDashOffset = -dash * lw; ox.strokeStyle = '#000'; ox.stroke(); }
+  if (cropR) {
+    ox.fillStyle = '#000a'; ox.beginPath(); ox.rect(0, 0, doc.w, doc.h); ox.rect(cropR.x, cropR.y, cropR.w, cropR.h); ox.fill('evenodd');
+    ox.setLineDash([]); ox.strokeStyle = '#fff'; ox.strokeRect(cropR.x, cropR.y, cropR.w, cropR.h);
+    ox.strokeStyle = '#fff6'; ox.beginPath();
+    for (let i = 1; i < 3; i++) { ox.moveTo(cropR.x + cropR.w * i / 3, cropR.y); ox.lineTo(cropR.x + cropR.w * i / 3, cropR.y + cropR.h); ox.moveTo(cropR.x, cropR.y + cropR.h * i / 3); ox.lineTo(cropR.x + cropR.w, cropR.y + cropR.h * i / 3); }
+    ox.stroke();
+  }
+  if (gl) { ox.setLineDash([]); ox.strokeStyle = '#fff'; ox.beginPath(); ox.moveTo(gl.x0, gl.y0); ox.lineTo(gl.x1, gl.y1); ox.stroke(); }
+}
+setInterval(() => { dash = (dash + 1) % 10; if (sel && doc && !D) drawOv(); }, 120);
+
+/* ---------- الملف + التاريخ ---------- */
+const snap = () => ({ w: doc.w, h: doc.h, ai: doc.ai, L: doc.layers.map(l => ({ id: l.id, name: l.name, vis: l.vis, op: l.op, bl: l.bl, c: clone(l.c) })) });
+function commit() {
+  hist = hist.slice(0, hi + 1); hist.push(snap());
+  while (hist.length > 2 && (hist.length > 30 || hist.reduce((a, s) => a + s.w * s.h * 4 * s.L.length, 0) > 6e8)) hist.shift();
+  hi = hist.length - 1; ui(); render();
+}
+function go(n) {
+  const i = hi + n; if (!doc || i < 0 || i >= hist.length) return;
+  hi = i; const s = hist[i]; doc.w = s.w; doc.h = s.h; doc.ai = s.ai;
+  doc.layers = s.L.map(l => ({ ...l, c: clone(l.c) })); resetAdjUI(); sizeCv(); view(); ui(); render();
+}
+function ui() { layersUI(); $('#undo').disabled = hi < 1; $('#redo').disabled = hi >= hist.length - 1; }
+function newDoc(w, h, fill, img) {
+  w = clamp(w | 0, 1, 4000); h = clamp(h | 0, 1, 4000);
+  doc = { w, h, layers: [], ai: 0 };
+  const c = mk(w, h), k = c.getContext('2d');
+  if (img) k.drawImage(img, 0, 0, w, h); else if (fill) { k.fillStyle = fill; k.fillRect(0, 0, w, h); }
+  doc.layers.push(L('الخلفية', c)); sel = null; cropR = null; prev = null; hist = []; hi = -1;
+  $('#land').hidden = true; $('#ws').hidden = false;
+  sizeCv(); setTool('move'); resetAdjUI(); commit(); requestAnimationFrame(fit);
+}
+function loadFile(f, asLayer) {
+  if (!f || !f.type.startsWith('image/')) return toast('ده مش ملف صورة');
+  if (!asLayer && doc && hist.length > 1 && !confirm('هتفقد التعديلات الحالية، تكمل؟')) return;
+  const u = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    URL.revokeObjectURL(u);
+    const s = Math.min(1, 4000 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * s), h = Math.round(im.naturalHeight * s);
+    if (!asLayer || !doc) newDoc(w, h, null, im);
+    else { const k = Math.min(1, doc.w / w, doc.h / h), n = mk(doc.w, doc.h), dw = w * k, dh = h * k; n.getContext('2d').drawImage(im, (doc.w - dw) / 2, (doc.h - dh) / 2, dw, dh); addLayer(f.name.replace(/\.[^.]+$/, '') || 'صورة', n); }
+  };
+  im.onerror = () => toast('الصورة دي مش مدعومة'); im.src = u;
+}
+
+/* ---------- الطبقات ---------- */
+function addLayer(name, c) { const l = L(name, c || mk(doc.w, doc.h)); doc.layers.splice(doc.ai + 1, 0, l); doc.ai++; resetAdjUI(); commit(); }
+function dupLayer() { const l = act(), n = L(l.name + ' نسخة', clone(l.c)); n.op = l.op; n.bl = l.bl; doc.layers.splice(doc.ai + 1, 0, n); doc.ai++; commit(); }
+function delLayer() { if (doc.layers.length < 2) return toast('لازم تفضل طبقة واحدة'); doc.layers.splice(doc.ai, 1); doc.ai = Math.min(doc.ai, doc.layers.length - 1); resetAdjUI(); commit(); }
+function mvLayer(d) { const i = doc.ai, j = i + d; if (j < 0 || j >= doc.layers.length) return; [doc.layers[i], doc.layers[j]] = [doc.layers[j], doc.layers[i]]; doc.ai = j; commit(); }
+function mergeDown() {
+  const i = doc.ai; if (i < 1) return toast('مفيش طبقة تحتها');
+  const t = doc.layers[i - 1], l = doc.layers[i], k = t.c.getContext('2d');
+  k.globalAlpha = l.op; k.globalCompositeOperation = l.bl; k.drawImage(l.c, 0, 0); k.globalAlpha = 1; k.globalCompositeOperation = 'source-over';
+  doc.layers.splice(i, 1); doc.ai = i - 1; resetAdjUI(); commit();
+}
+function jLayer() {
+  if (!sel) return dupLayer();
+  const n = mk(doc.w, doc.h), k = n.getContext('2d'); k.save(); selPath(k); k.clip(); k.drawImage(act().c, 0, 0); k.restore(); addLayer('قص', n);
+}
+function layersUI() {
+  const el = $('#layers'); el.innerHTML = '';
+  doc.layers.map((_, i) => i).reverse().forEach(i => {
+    const l = doc.layers[i], d = document.createElement('div');
+    d.className = 'ly' + (i === doc.ai ? ' on' : ''); d.dataset.i = i;
+    d.innerHTML = `<button class="eye" data-eye aria-label="إظهار/إخفاء">${l.vis ? '👁️' : '🚫'}</button><canvas width="36" height="36"></canvas><span>${esc(l.name)}</span>`;
+    const t = d.querySelector('canvas').getContext('2d'), k = Math.min(36 / l.c.width, 36 / l.c.height);
+    t.drawImage(l.c, 0, 0, l.c.width * k, l.c.height * k); el.appendChild(d);
+  });
+  const a = act(); $('#lop').value = Math.round(a.op * 100); $('#lopv').textContent = Math.round(a.op * 100); $('#lbl').value = a.bl;
+}
+$('#layers').addEventListener('click', e => {
+  const d = e.target.closest('.ly'); if (!d) return; const i = +d.dataset.i;
+  if (e.target.closest('[data-eye]')) { doc.layers[i].vis = !doc.layers[i].vis; commit(); }
+  else if (i !== doc.ai) { doc.ai = i; resetAdjUI(); ui(); }
+});
+$('#layers').addEventListener('dblclick', e => { const d = e.target.closest('.ly'); if (!d) return; const l = doc.layers[+d.dataset.i], n = prompt('اسم الطبقة', l.name); if (n) { l.name = n; ui(); } });
+$('#lop').addEventListener('input', e => { act().op = e.target.value / 100; $('#lopv').textContent = e.target.value; render(); });
+$('#lop').addEventListener('change', commit);
+$('#lbl').addEventListener('change', e => { act().bl = e.target.value; commit(); });
+
+/* ---------- عمليات ---------- */
+function clearSel() { const k = act().c.getContext('2d'); k.save(); if (sel) { selPath(k); k.clip(); } k.clearRect(0, 0, doc.w, doc.h); k.restore(); commit(); }
+function fillSel() { const k = act().c.getContext('2d'); k.save(); if (sel) { selPath(k); k.clip(); } k.fillStyle = fg; k.fillRect(0, 0, doc.w, doc.h); k.restore(); commit(); }
+function flip(h) { const l = act(), n = mk(doc.w, doc.h), k = n.getContext('2d'); k.translate(h ? doc.w : 0, h ? 0 : doc.h); k.scale(h ? -1 : 1, h ? 1 : -1); k.drawImage(l.c, 0, 0); l.c = n; commit(); }
+function rot(dir) {
+  const W = doc.w, H = doc.h;
+  doc.layers.forEach(l => { const n = mk(H, W), k = n.getContext('2d'); k.translate(dir > 0 ? H : 0, dir > 0 ? 0 : W); k.rotate(dir * Math.PI / 2); k.drawImage(l.c, 0, 0); l.c = n; });
+  doc.w = H; doc.h = W; sel = null; cropR = null; sizeCv(); commit(); fit();
+}
+function resize(w, h) {
+  doc.layers.forEach(l => { const n = mk(w, h), k = n.getContext('2d'); k.imageSmoothingQuality = 'high'; k.drawImage(l.c, 0, 0, w, h); l.c = n; });
+  doc.w = w; doc.h = h; sel = null; cropR = null; sizeCv(); commit(); fit();
+}
+function crop() {
+  if (!cropR) return toast('ارسم مستطيل القص الأول');
+  const x = Math.round(Math.max(0, cropR.x)), y = Math.round(Math.max(0, cropR.y)), w = Math.round(Math.min(doc.w - x, cropR.w)), h = Math.round(Math.min(doc.h - y, cropR.h));
+  if (w < 1 || h < 1) return;
+  doc.layers.forEach(l => { const n = mk(w, h); n.getContext('2d').drawImage(l.c, -x, -y); l.c = n; });
+  doc.w = w; doc.h = h; cropR = null; sel = null; sizeCv(); commit(); fit();
+}
+
+/* ---------- الفرشاة والأدوات ---------- */
+const stc = {};
+function brushImg(er) {
+  const s = Math.max(1, Math.round(o.size)), h = o.hard / 100, col = er ? '#000' : fg, key = s + '|' + h + '|' + col;
+  if (stc.key === key) return stc.img;
+  const c = mk(s, s), k = c.getContext('2d');
+  if (h >= .99) { k.fillStyle = col; k.beginPath(); k.arc(s / 2, s / 2, s / 2, 0, 7); k.fill(); }
+  else { const g = k.createRadialGradient(s / 2, s / 2, s / 2 * h, s / 2, s / 2, s / 2); g.addColorStop(0, col); g.addColorStop(1, hexA(col, 0)); k.fillStyle = g; k.fillRect(0, 0, s, s); }
+  stc.key = key; stc.img = c; return c;
+}
+function stamp(c, x, y, er) { const b = brushImg(er); c.globalAlpha = o.op / 100; c.globalCompositeOperation = er ? 'destination-out' : 'source-over'; c.drawImage(b, x - b.width / 2, y - b.height / 2); }
+function strokeTo(d, x, y) {
+  const a = d.last, dx = x - a[0], dy = y - a[1], len = Math.hypot(dx, dy); if (!len) return;
+  const st = Math.max(1, o.size * .1); let t = d.carry;
+  while (t <= len) { stamp(d.c, a[0] + dx * t / len, a[1] + dy * t / len, d.er); t += st; }
+  d.carry = t - len; d.last = [x, y];
+}
+function flood(sx, sy) {
+  const l = act(), W = doc.w, H = doc.h; sx |= 0; sy |= 0; if (sx < 0 || sy < 0 || sx >= W || sy >= H) return;
+  const k = l.c.getContext('2d'), id = k.getImageData(0, 0, W, H), d = id.data, i0 = (sy * W + sx) * 4, r = d[i0], g = d[i0 + 1], b = d[i0 + 2], a = d[i0 + 3], T = o.tol * 4, m = new Uint8Array(W * H);
+  const ok = i => Math.abs(d[i] - r) + Math.abs(d[i + 1] - g) + Math.abs(d[i + 2] - b) + Math.abs(d[i + 3] - a) <= T;
+  const st = [sx, sy];
+  while (st.length) {
+    const y = st.pop(); let x = st.pop();
+    while (x >= 0 && !m[y * W + x] && ok((y * W + x) * 4)) x--; x++;
+    let up = false, dn = false;
+    while (x < W && !m[y * W + x] && ok((y * W + x) * 4)) {
+      m[y * W + x] = 1;
+      if (y > 0) { const u = !m[(y - 1) * W + x] && ok(((y - 1) * W + x) * 4); if (u && !up) st.push(x, y - 1); up = u; }
+      if (y < H - 1) { const v = !m[(y + 1) * W + x] && ok(((y + 1) * W + x) * 4); if (v && !dn) st.push(x, y + 1); dn = v; }
+      x++;
+    }
+  }
+  const [R, G, B] = rgb(fg), out = k.createImageData(W, H), od = out.data;
+  for (let i = 0; i < W * H; i++) if (m[i]) { od[i * 4] = R; od[i * 4 + 1] = G; od[i * 4 + 2] = B; od[i * 4 + 3] = 255; }
+  const t = mk(W, H); t.getContext('2d').putImageData(out, 0, 0);
+  k.save(); if (sel) { selPath(k); k.clip(); } k.drawImage(t, 0, 0); k.restore();
+}
+function doGrad(g) {
+  if (!g || (g.x0 === g.x1 && g.y0 === g.y1)) return;
+  const c = act().c.getContext('2d'); c.save(); if (sel) { selPath(c); c.clip(); }
+  const gr = c.createLinearGradient(g.x0, g.y0, g.x1, g.y1); gr.addColorStop(0, fg); gr.addColorStop(1, o.gm === 'ft' ? hexA(fg, 0) : bg);
+  c.fillStyle = gr; c.fillRect(0, 0, doc.w, doc.h); c.restore();
+}
+function pick(x, y) {
+  x = Math.floor(x); y = Math.floor(y); if (x < 0 || y < 0 || x >= doc.w || y >= doc.h) return;
+  draw(); const p = cx.getImageData(x, y, 1, 1).data;
+  setFg('#' + [p[0], p[1], p[2]].map(v => v.toString(16).padStart(2, '0')).join(''));
+}
+async function placeText(x, y) {
+  const t = o.txt.trim(); if (!t) return toast('اكتب النص الأول من الخصائص');
+  const f = `${o.bold ? 900 : 400} ${o.fs}px "${o.font}"`;
+  try { await document.fonts.load(f, t); } catch {}
+  const n = mk(doc.w, doc.h), c = n.getContext('2d');
+  c.font = f; c.fillStyle = fg; c.textBaseline = 'top'; c.direction = 'ltr'; c.textAlign = 'left';
+  t.split('\n').forEach((ln, i) => c.fillText(ln, x, y + i * o.fs * 1.25));
+  addLayer('نص: ' + t.slice(0, 14), n); setTool('move');
+}
+
+/* ---------- التعديلات ---------- */
+const ADJ = [['b', 'السطوع', -100, 100], ['c', 'التباين', -100, 100], ['s', 'التشبع', -100, 100], ['h', 'درجة اللون', -180, 180], ['bl', 'بلور', 0, 30], ['v', 'فينييت', 0, 100]];
+const PRE = [['أصلي', {}], ['أبيض وأسود', { gray: 1, c: 10 }], ['سيبيا', { sep: 1 }], ['عكس', { inv: 1 }], ['دافئ', { b: 5, s: 20, h: -12 }], ['بارد', { s: 10, h: 15, c: 5 }], ['باهت', { c: -20, b: 10, s: -25 }], ['دراماتيك', { c: 40, s: 20, v: 50 }], ['فينتج', { sep: 1, c: -10, v: 40 }]];
+$('#adj').innerHTML = ADJ.map(([k, l, a, b]) => `<label class="sl"><span>${l}<b id="av_${k}">0</b></span><input type="range" data-j="${k}" min="${a}" max="${b}" value="0"></label>`).join('')
+  + `<div class="presets">${PRE.map((p, i) => `<button class="btn" data-p="${i}">${p[0]}</button>`).join('')}</div><div class="grid2" style="margin-top:12px"><button class="btn pri" data-a="apply">✔ تطبيق</button><button class="btn" data-a="resetadj">↺ إعادة</button></div><p class="hint">التعديل بيتطبق على الطبقة النشطة (وعلى التحديد لو موجود)</p>`;
+function syncAdj() { ADJ.forEach(([k]) => { document.querySelector(`[data-j=${k}]`).value = A[k]; $('#av_' + k).textContent = A[k]; }); }
+function resetAdjUI() { A = { ...A0 }; prev = null; syncAdj(); }
+let pq = 0; const schedPrev = () => { pq || (pq = requestAnimationFrame(() => { pq = 0; if (!doc) return; prev = Object.values(A).some(v => v) ? proc(act().c) : null; render(); })); };
+$('#adj').addEventListener('input', e => { const k = e.target.dataset.j; if (!k) return; A[k] = +e.target.value; $('#av_' + k).textContent = e.target.value; schedPrev(); });
+$('#adj').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b || !doc) return; A = { ...A0, ...PRE[+b.dataset.p][1] }; syncAdj(); schedPrev(); });
+function proc(src) {
+  const W = src.width, H = src.height, r = mk(W, H), c = r.getContext('2d');
+  if (A.bl > 0) {
+    if (FILT) { c.filter = `blur(${A.bl}px)`; c.drawImage(src, 0, 0); c.filter = 'none'; }
+    else { const k = 1 + A.bl / 2, t = mk(W / k, H / k); t.getContext('2d').drawImage(src, 0, 0, t.width, t.height); c.imageSmoothingQuality = 'high'; c.drawImage(t, 0, 0, W, H); }
+  } else c.drawImage(src, 0, 0);
+  if (A.b || A.c || A.s || A.h || A.gray || A.sep || A.inv) {
+    const id = c.getImageData(0, 0, W, H), d = id.data, bt = A.b * 2.55, kk = A.c * 2.55, f = (259 * (kk + 255)) / (255 * (259 - kk)), s = 1 + A.s / 100, rad = A.h * Math.PI / 180, cs = Math.cos(rad), sn = Math.sin(rad);
+    const m = [.213 + cs * .787 - sn * .213, .715 - cs * .715 - sn * .715, .072 - cs * .072 + sn * .928, .213 - cs * .213 + sn * .143, .715 + cs * .285 + sn * .140, .072 - cs * .072 - sn * .283, .213 - cs * .213 - sn * .787, .715 - cs * .715 + sn * .715, .072 + cs * .928 + sn * .072];
+    for (let i = 0; i < d.length; i += 4) {
+      let R = d[i], G = d[i + 1], B = d[i + 2];
+      if (A.h) { const r2 = m[0] * R + m[1] * G + m[2] * B, g2 = m[3] * R + m[4] * G + m[5] * B; B = m[6] * R + m[7] * G + m[8] * B; R = r2; G = g2; }
+      if (A.s) { const l = .299 * R + .587 * G + .114 * B; R = l + (R - l) * s; G = l + (G - l) * s; B = l + (B - l) * s; }
+      if (A.gray) { R = G = B = .299 * R + .587 * G + .114 * B; }
+      if (A.sep) { const a = .393 * R + .769 * G + .189 * B, b = .349 * R + .686 * G + .168 * B; B = .272 * R + .534 * G + .131 * B; R = a; G = b; }
+      if (A.b) { R += bt; G += bt; B += bt; }
+      if (A.c) { R = f * (R - 128) + 128; G = f * (G - 128) + 128; B = f * (B - 128) + 128; }
+      if (A.inv) { R = 255 - R; G = 255 - G; B = 255 - B; }
+      d[i] = R; d[i + 1] = G; d[i + 2] = B;
+    }
+    c.putImageData(id, 0, 0);
+  }
+  if (A.v > 0) {
+    c.globalCompositeOperation = 'source-atop';
+    const g = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .25, W / 2, H / 2, Math.hypot(W, H) / 2);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${A.v / 100})`); c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over';
+  }
+  return r;
+}
+
+/* ---------- الأدوات + الخصائص ---------- */
+const TOOLS = [['move', '✥', 'الحركة (V)'], ['marq', '⬚', 'تحديد مستطيل (M)'], ['ell', '◯', 'تحديد دائري (O)'], ['lasso', '➰', 'لاسو (L)'], ['crop', '⛶', 'قص (C)'], ['brush', '🖌️', 'فرشاة (B)'], ['eraser', '🧽', 'ممحاة (E)'], ['fill', '🪣', 'تعبئة (G)'], ['grad', '🌈', 'تدرج (U)'], ['pick', '💧', 'قطارة (I)'], ['text', 'T', 'نص (T)'], ['hand', '✋', 'تحريك العرض (H / Space)'], ['zoom', '🔍', 'تكبير (Z)']];
+const TK = { KeyV: 'move', KeyM: 'marq', KeyO: 'ell', KeyL: 'lasso', KeyC: 'crop', KeyB: 'brush', KeyE: 'eraser', KeyG: 'fill', KeyU: 'grad', KeyI: 'pick', KeyT: 'text', KeyH: 'hand', KeyZ: 'zoom' };
+$('#tools').innerHTML = TOOLS.map(([k, i, t]) => `<button class="tl" data-t="${k}" title="${t}" aria-label="${t}">${i}</button>`).join('')
+  + `<div class="sw"><input type="color" id="cbg" value="#000000" title="لون الخلفية"><input type="color" id="cfg" value="#ffffff" title="اللون الأمامي"></div><div class="sm"><button data-a="swap" title="تبديل (X)">⇄</button><button data-a="defc" title="الافتراضي (D)">◧</button></div>`;
+$('#tools').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) setTool(b.dataset.t); });
+function setFg(c) { fg = c; $('#cfg').value = c; }
+$('#cfg').addEventListener('input', e => fg = e.target.value);
+$('#cbg').addEventListener('input', e => bg = e.target.value);
+function setTool(t) {
+  tool = t; document.querySelectorAll('.tl').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  vp.style.cursor = t === 'hand' ? 'grab' : t === 'move' ? 'move' : t === 'zoom' ? 'zoom-in' : t === 'text' ? 'text' : 'crosshair';
+  cur.style.display = 'none'; opts();
+}
+function opts() {
+  const t = tool;
+  const SL = (k, l, a, b) => `<label class="sl"><span>${l}<b>${o[k]}</b></span><input type="range" data-k="${k}" min="${a}" max="${b}" value="${o[k]}"></label>`;
+  const B = (a, l) => `<button class="btn" data-a="${a}">${l}</button>`;
+  let h = '';
+  if (t === 'brush' || t === 'eraser') h = SL('size', 'الحجم', 1, 400) + SL('hard', 'الحدة %', 0, 100) + SL('op', 'الكثافة %', 1, 100) + '<p class="hint">[ ] لتغيير الحجم</p>';
+  else if (t === 'fill') h = SL('tol', 'التسامح', 0, 100) + '<p class="hint">اضغط على المنطقة لتعبئتها باللون الأمامي</p>';
+  else if (t === 'grad') h = `<label class="sl">النوع<select data-k="gm"><option value="fb" ${o.gm === 'fb' ? 'selected' : ''}>أمامي ← خلفية</option><option value="ft" ${o.gm === 'ft' ? 'selected' : ''}>أمامي ← شفاف</option></select></label><p class="hint">اسحب لرسم التدرج</p>`;
+  else if (t === 'text') h = `<textarea data-k="txt" rows="3" placeholder="اكتب النص ثم اضغط على الصورة">${esc(o.txt)}</textarea><label class="sl" style="margin-top:8px">الخط<select data-k="font">${['Cairo', 'Arial', 'Impact', 'Georgia', 'Courier New', 'Comic Sans MS'].map(f => `<option ${o.font === f ? 'selected' : ''}>${f}</option>`).join('')}</select></label>` + SL('fs', 'حجم الخط', 8, 600) + `<label class="sl"><input type="checkbox" data-k="bold" ${o.bold ? 'checked' : ''}> عريض</label><p class="hint">اللون = اللون الأمامي</p>`;
+  else if (t === 'marq' || t === 'ell' || t === 'lasso') h = `<div class="grid2">${B('selall', 'تحديد الكل')}${B('desel', 'إلغاء التحديد')}${B('del', 'حذف المحتوى')}${B('fillsel', 'تعبئة باللون')}${B('jl', 'قص لطبقة')}</div>`;
+  else if (t === 'crop') h = `<p class="hint">اسحب مستطيل القص ثم تطبيق (Enter)</p><div class="grid2">${B('crop', '✂️ تطبيق')}${B('nocrop', 'إلغاء')}</div>`;
+  else if (t === 'hand' || t === 'zoom') h = `<div class="grid2">${B('zin', 'تكبير +')}${B('zout', 'تصغير −')}${B('fit', 'مناسب للشاشة')}${B('z100', '100%')}</div><p class="hint">عجلة الماوس أو قرصة بصابعين للتكبير</p>`;
+  else if (t === 'pick') h = '<p class="hint">اضغط على أي مكان لاختيار لونه</p>';
+  else h = '<p class="hint">اسحب لتحريك الطبقة النشطة. Ctrl+J نسخ، Delete حذف المحتوى.</p>';
+  $('#opts').innerHTML = h;
+}
+$('#opts').addEventListener('input', e => {
+  const t = e.target, k = t.dataset.k; if (!k) return;
+  o[k] = t.type === 'checkbox' ? +t.checked : t.type === 'range' ? +t.value : t.value;
+  if (t.type === 'range') t.closest('label').querySelector('b').textContent = t.value;
+});
+
+/* ---------- المؤشر والسحب ---------- */
+const ptrs = new Map(); let pin = null;
+const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * doc.w / r.width, (e.clientY - r.top) * doc.h / r.height]; };
+function cancelDrag() { if (D && D.c) D.c.restore(); if (D && D.t === 'move') act().mv = null; D = null; gl = null; render(); }
+function curMove(e) {
+  const show = (tool === 'brush' || tool === 'eraser') && !space && e.pointerType !== 'touch';
+  cur.style.display = show ? 'block' : 'none'; if (!show) return;
+  const r = vp.getBoundingClientRect(), s = Math.max(4, o.size * z);
+  cur.style.width = cur.style.height = s + 'px'; cur.style.left = e.clientX - r.left + 'px'; cur.style.top = e.clientY - r.top + 'px';
+}
+vp.addEventListener('pointerleave', () => cur.style.display = 'none');
+vp.addEventListener('contextmenu', e => e.preventDefault());
+vp.addEventListener('pointerdown', e => {
+  if (!doc) return; vp.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 2) { cancelDrag(); const [a, b] = [...ptrs.values()]; pin = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, z, px, py, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 }; return; }
+  if (tool === 'hand' || space || e.button === 1) { D = { t: 'pan', x: e.clientX, y: e.clientY, px, py }; return; }
+  if (e.button !== 0) return;
+  const [x, y] = pt(e), l = act();
+  if (['brush', 'eraser', 'fill', 'grad', 'text'].includes(tool) && !l.vis) return toast('الطبقة مخفية');
+  if (tool === 'move') { D = { t: 'move', x0: x, y0: y }; l.mv = { x: 0, y: 0 }; }
+  else if (tool === 'marq' || tool === 'ell') { D = { t: 'sel', x0: x, y0: y }; sel = null; }
+  else if (tool === 'lasso') { D = { t: 'lasso', p: [[x, y]] }; sel = { k: 'l', p: D.p }; }
+  else if (tool === 'crop') { D = { t: 'crop', x0: x, y0: y }; cropR = null; }
+  else if (tool === 'brush' || tool === 'eraser') { const c = l.c.getContext('2d'); c.save(); if (sel) { selPath(c); c.clip(); } D = { t: 'paint', c, last: [x, y], carry: 0, er: tool === 'eraser' }; stamp(c, x, y, D.er); }
+  else if (tool === 'fill') { flood(x, y); commit(); }
+  else if (tool === 'grad') { D = { t: 'grad' }; gl = { x0: x, y0: y, x1: x, y1: y }; }
+  else if (tool === 'pick') { D = { t: 'pick' }; pick(x, y); }
+  else if (tool === 'text') placeText(x, y);
+  else if (tool === 'zoom') zoomAt(e.clientX, e.clientY, e.altKey ? .5 : 2);
+  render(); drawOv();
+});
+vp.addEventListener('pointermove', e => {
+  if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  curMove(e);
+  if (pin && ptrs.size >= 2) {
+    const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, r = vp.getBoundingClientRect();
+    const nz = clamp(pin.z * d / pin.d, .02, 32), sx = pin.mx - r.left, sy = pin.my - r.top;
+    px = sx - (sx - pin.px) * nz / pin.z + (mx - pin.mx); py = sy - (sy - pin.py) * nz / pin.z + (my - pin.my); z = nz; view(); return;
+  }
+  if (!D || !doc) return;
+  if (D.t === 'pan') { px = D.px + e.clientX - D.x; py = D.py + e.clientY - D.y; view(); return; }
+  const [x, y] = pt(e);
+  if (D.t === 'move') { const l = act(); l.mv.x = Math.round(x - D.x0); l.mv.y = Math.round(y - D.y0); }
+  else if (D.t === 'sel') sel = { k: tool === 'ell' ? 'e' : 'r', x: Math.min(D.x0, x), y: Math.min(D.y0, y), w: Math.abs(x - D.x0), h: Math.abs(y - D.y0) };
+  else if (D.t === 'lasso') D.p.push([x, y]);
+  else if (D.t === 'crop') cropR = { x: Math.min(D.x0, x), y: Math.min(D.y0, y), w: Math.abs(x - D.x0), h: Math.abs(y - D.y0) };
+  else if (D.t === 'paint') strokeTo(D, x, y);
+  else if (D.t === 'grad') { gl.x1 = x; gl.y1 = y; }
+  else if (D.t === 'pick') pick(x, y);
+  render(); drawOv();
+});
+const up = e => {
+  ptrs.delete(e.pointerId); if (ptrs.size < 2) pin = null;
+  if (!D || !doc) { D = null; return; }
+  const d = D; D = null;
+  if (d.t === 'move') { const l = act(), m = l.mv; l.mv = null; if (m && (m.x || m.y)) { const n = mk(doc.w, doc.h); n.getContext('2d').drawImage(l.c, m.x, m.y); l.c = n; commit(); } }
+  else if (d.t === 'sel') { if (sel && (sel.w < 2 || sel.h < 2)) sel = null; }
+  else if (d.t === 'lasso') { if (d.p.length < 3) sel = null; }
+  else if (d.t === 'crop') { if (cropR && (cropR.w < 4 || cropR.h < 4)) cropR = null; }
+  else if (d.t === 'paint') { d.c.restore(); commit(); }
+  else if (d.t === 'grad') { doGrad(gl); gl = null; commit(); }
+  render(); drawOv();
+};
+vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
+vp.addEventListener('wheel', e => { e.preventDefault(); if (doc) zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.1 : 1 / 1.1); }, { passive: false });
+
+/* ---------- نوافذ ---------- */
+function modal(title, body, ok, cb) {
+  const m = $('#mdl'); m.innerHTML = `<div class="box" role="dialog" aria-modal="true"><h3>${title}</h3>${body}<div class="row"><button class="btn pri" id="mok">${ok}</button><button class="btn" id="mno">إلغاء</button></div></div>`; m.hidden = false;
+  $('#mno').onclick = () => m.hidden = true; $('#mok').onclick = () => { cb(); m.hidden = true; };
+}
+const swapC = () => { const t = fg; setFg(bg); bg = t; $('#cbg').value = bg; };
+const ACT = {
+  new() {
+    modal('ملف جديد', `<label>قياس جاهز<select id="np"><option value="1280,720">ثمبنيل يوتيوب 1280×720</option><option value="1920,1080">1920×1080</option><option value="1080,1080">إنستجرام 1080×1080</option><option value="1080,1920">ستوري 1080×1920</option><option value="800,600">800×600</option></select></label><div class="grid2"><label>العرض<input id="nw" type="number" value="1280" min="1" max="4000"></label><label>الارتفاع<input id="nh" type="number" value="720" min="1" max="4000"></label></div><label>الخلفية<select id="nb"><option value="#ffffff">أبيض</option><option value="#000000">أسود</option><option value="">شفاف</option></select></label>`, 'إنشاء', () => { if (doc && hist.length > 1 && !confirm('هتفقد التعديلات الحالية، تكمل؟')) return; newDoc(+$('#nw').value, +$('#nh').value, $('#nb').value || null); });
+    $('#np').onchange = e => { const [w, h] = e.target.value.split(','); $('#nw').value = w; $('#nh').value = h; };
+  },
+  open() { fmode = 'doc'; $('#fi').click(); },
+  addimg() { fmode = 'layer'; $('#fi').click(); },
+  undo: () => go(-1), redo: () => go(1),
+  zin: () => zoomC(1.25), zout: () => zoomC(.8), fit: () => fit(),
+  z100() { const r = vp.getBoundingClientRect(); z = 1; px = (r.width - doc.w) / 2; py = (r.height - doc.h) / 2; view(); },
+  flh: () => flip(true), flv: () => flip(false), rotl: () => rot(-1), rotr: () => rot(1),
+  resize() {
+    const r = doc.w / doc.h;
+    modal('حجم الصورة', `<div class="grid2"><label>العرض<input id="rw" type="number" min="1" max="4000" value="${doc.w}"></label><label>الارتفاع<input id="rh" type="number" min="1" max="4000" value="${doc.h}"></label></div><label><input type="checkbox" id="rl" checked> الحفاظ على النسبة</label>`, 'تطبيق', () => resize(clamp(+$('#rw').value | 0, 1, 4000), clamp(+$('#rh').value | 0, 1, 4000)));
+    $('#rw').oninput = () => { if ($('#rl').checked) $('#rh').value = Math.round($('#rw').value / r); };
+    $('#rh').oninput = () => { if ($('#rl').checked) $('#rw').value = Math.round($('#rh').value * r); };
+  },
+  export() {
+    modal('تصدير الصورة', `<label>الصيغة<select id="xf"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option></select></label><label>الجودة <b id="xqv">92</b>%<input id="xq" type="range" min="30" max="100" value="92"></label><p class="hint">${doc.w}×${doc.h} بكسل</p>`, '⬇️ تحميل', () => {
+      const f = $('#xf').value, q = $('#xq').value / 100, c = mk(doc.w, doc.h), k = c.getContext('2d');
+      if (f === 'image/jpeg') { k.fillStyle = '#fff'; k.fillRect(0, 0, c.width, c.height); }
+      const keep = k.globalCompositeOperation; const t = mk(doc.w, doc.h); comp(t.getContext('2d'), false); k.drawImage(t, 0, 0);
+      c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'edit-img.' + f.split('/')[1].replace('jpeg', 'jpg'); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, f, q);
+    });
+    $('#xq').oninput = () => $('#xqv').textContent = $('#xq').value;
+  },
+  selall() { sel = { k: 'r', x: 0, y: 0, w: doc.w, h: doc.h }; drawOv(); },
+  desel() { sel = null; drawOv(); },
+  del: clearSel, fillsel: fillSel, jl: jLayer, crop, nocrop() { cropR = null; drawOv(); },
+  apply() {
+    if (!prev) return toast('مفيش تعديل لتطبيقه');
+    const k = act().c.getContext('2d'); k.save(); if (sel) { selPath(k); k.clip(); } k.clearRect(0, 0, doc.w, doc.h); k.drawImage(prev, 0, 0); k.restore();
+    resetAdjUI(); commit(); toast('✅ اتطبق');
+  },
+  resetadj() { resetAdjUI(); render(); },
+  ladd: () => addLayer('طبقة ' + uid), ldup: dupLayer, ldel: delLayer, lup: () => mvLayer(1), ldn: () => mvLayer(-1), lmerge: mergeDown,
+  swap: swapC, defc() { setFg('#ffffff'); bg = '#000000'; $('#cbg').value = bg; }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, f = ACT[a]; if (!f) return;
+  if (!doc && a !== 'new' && a !== 'open') return; f();
+});
+
+/* ---------- ملفات + كيبورد ---------- */
+$('#fi').addEventListener('change', e => { [...e.target.files].forEach(f => loadFile(f, fmode === 'layer')); e.target.value = ''; });
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(n => addEventListener(n, e => { e.preventDefault(); drop.classList.add('on'); }));
+addEventListener('dragleave', e => { if (!e.relatedTarget) drop.classList.remove('on'); });
+addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('on'); [...e.dataTransfer.files].forEach(f => loadFile(f, !!doc)); });
+document.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/')); if (f) loadFile(f, !!doc); });
+addEventListener('beforeunload', e => { if (doc && hist.length > 1) { e.preventDefault(); e.returnValue = ''; } });
+addEventListener('keydown', e => {
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || !$('#mdl').hidden) { if (e.key === 'Escape') $('#mdl').hidden = true; return; }
+  if (!doc) return;
+  const m = e.ctrlKey || e.metaKey, c = e.code;
+  if (m) {
+    const M = { KeyZ: () => go(e.shiftKey ? 1 : -1), KeyY: () => go(1), KeyD: ACT.desel, KeyA: ACT.selall, KeyJ: jLayer, KeyE: mergeDown, KeyS: ACT.export, Digit0: fit, Equal: () => zoomC(1.25), Minus: () => zoomC(.8) };
+    if (M[c]) { e.preventDefault(); M[c](); } return;
+  }
+  if (c === 'Space') { space = true; vp.style.cursor = 'grab'; e.preventDefault(); return; }
+  if (TK[c]) return setTool(TK[c]);
+  if (c === 'KeyX') swapC(); else if (c === 'KeyD') ACT.defc();
+  else if (c === 'BracketLeft') { o.size = Math.max(1, o.size - (o.size > 20 ? 10 : 2)); opts(); }
+  else if (c === 'BracketRight') { o.size = Math.min(400, o.size + (o.size >= 20 ? 10 : 2)); opts(); }
+  else if (c === 'Delete' || c === 'Backspace') clearSel();
+  else if (c === 'Enter') crop();
+  else if (c === 'Escape') { sel = null; cropR = null; drawOv(); }
+});
+addEventListener('keyup', e => { if (e.code === 'Space') { space = false; setTool(tool); } });
+addEventListener('resize', () => { if (doc) view(); });
+})();
+</script>
+</body>
+</html>

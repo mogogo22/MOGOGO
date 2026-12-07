@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MOHAND WORLD</title>
+<meta name="description" content="MOHAND WORLD - ألعاب وفيديوهات وأدوات من مهند (MOGOGO)">
+<meta name="theme-color" content="#0b0b14">
+<meta property="og:title" content="MOHAND WORLD">
+<meta property="og:description" content="ألعاب وفيديوهات وأدوات من مهند (MOGOGO)">
+<link rel="icon" href="img/Acartoonst.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script>
+/* تطبيق الثيم قبل الرسم عشان مفيش وميض */
+try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+</script>
+<style>
+:root{--bg:#0b0b14;--bg2:#13131f;--card:#ffffff0a;--card2:#ffffff14;--line:#ffffff1a;--txt:#eef0ff;--mut:#a3a9c6;--a:#7c5cff;--b:#22d3ee;--tag:#22d3ee;--glass:#0b0b14d9;--foot:#08080f;--sh:0 14px 34px #0006;--r:18px;--hh:64px;--grad:linear-gradient(135deg,var(--a),var(--b));color-scheme:dark}
+[data-theme=light]{--bg:#f5f6fb;--bg2:#fff;--card:#fff;--card2:#eceef8;--line:#1a1f3d1f;--txt:#12152b;--mut:#565c7a;--a:#6a4cf5;--b:#0891b2;--tag:#0e7490;--glass:#f5f6fbe6;--foot:#e8eaf5;--sh:0 14px 34px #2a2f5a26;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 12px);-webkit-text-size-adjust:100%}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;color:inherit}
+::selection{background:var(--a);color:#fff}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px;border-radius:8px}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+.tt *{transition:background-color .35s,color .35s,border-color .35s!important}
+section,footer{position:relative;z-index:1}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes sh{to{background-position:-200% 0}}
+
+.scroll-progress{position:fixed;top:0;right:0;height:3px;width:0;background:var(--grad);z-index:10000}
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particles span{position:absolute;bottom:-10px;border-radius:50%;background:var(--a);opacity:0;animation:rise linear infinite}
+.particles span:nth-child(even){background:var(--b)}
+@keyframes rise{10%{opacity:.45}100%{transform:translateY(-110vh);opacity:0}}
+[data-theme=light] .particles{opacity:.5}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background-color .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line)}
+.header-inner{max-width:1200px;margin:auto;padding:0 20px;height:var(--hh);display:flex;align-items:center;gap:10px}
+.header-left{display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+.logo-img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.logo-text{font-weight:900;font-size:20px;letter-spacing:1px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.navbar{display:flex;align-items:center;gap:4px}
+.nav-link{background:none;border:0;padding:8px 14px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;transition:.2s;position:relative}
+.nav-link:hover,.nav-link.active{background:var(--card2)}
+.nav-link.active{box-shadow:inset 0 -2px 0 var(--b)}
+.dropdown{position:relative}
+.dropdown-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:190px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:var(--sh);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}
+.dropdown.open .dropdown-menu{opacity:1;visibility:visible;transform:none}
+.dropdown-menu a{display:block;padding:10px 14px;border-radius:10px;font-weight:700;font-size:14px}
+.dropdown-menu a:hover{background:var(--card2)}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card2);cursor:pointer;display:grid;place-items:center;font-size:18px;transition:.2s}
+.icon-btn:hover{border-color:var(--a)}
+#themeBtn::before{content:"☀️"}[data-theme=light] #themeBtn::before{content:"🌙"}
+#themeBtn.spin{animation:spin .5s}
+@keyframes spin{from{transform:rotate(-180deg) scale(.5)}}
+.admin-btn{background:var(--grad);color:#fff;border:0;border-radius:12px;padding:9px 16px;font:700 14px Cairo,sans-serif;cursor:pointer;transition:.2s}
+.admin-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px #7c5cff55}
+.hamburger{display:none;flex-direction:column;gap:5px}
+.hamburger span{width:20px;height:2px;background:currentColor;border-radius:2px;transition:.3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;top:var(--hh);left:0;right:0;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:999;display:flex;flex-direction:column;gap:4px;max-height:0;overflow:auto;opacity:0;visibility:hidden;padding:0 16px;transition:.3s}
+.mobile-menu.open{max-height:calc(100svh - var(--hh));opacity:1;visibility:visible;padding:12px 16px 18px}
+.mob-link{display:block;width:100%;text-align:start;background:none;border:0;padding:12px 14px;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer}
+.mob-link:active,.mob-link:hover{background:var(--card2)}
+.mobile-submenu{display:none;flex-direction:column;padding-inline-start:18px}
+.mobile-submenu.open{display:flex}
+.mobile-submenu a{padding:10px 14px;border-radius:10px;font-weight:600}
+@media(max-width:820px){.navbar,.admin-btn{display:none}.hamburger{display:grid}}
+@media(min-width:821px){.mobile-menu{display:none}}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:calc(var(--hh) + 40px) 20px 70px;overflow:hidden}
+.hero-bg-overlay{position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 10%,#7c5cff33,transparent),radial-gradient(50% 50% at 15% 85%,#22d3ee26,transparent)}
+.hero-bg-overlay::before,.hero-bg-overlay::after{content:"";position:absolute;width:min(340px,70vw);aspect-ratio:1;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 14s ease-in-out infinite}
+.hero-bg-overlay::before{background:var(--a);top:8%;right:8%}
+.hero-bg-overlay::after{background:var(--b);bottom:6%;left:6%;animation-delay:-7s}
+@keyframes float{50%{transform:translate(30px,-40px) scale(1.15)}}
+.hero-content{position:relative;z-index:1;max-width:760px;width:100%}
+.hero-content>*{animation:up .8s backwards}
+.hero-content>:nth-child(2){animation-delay:.1s}.hero-content>:nth-child(3){animation-delay:.2s}.hero-content>:nth-child(4){animation-delay:.3s}.hero-content>:nth-child(5){animation-delay:.4s}.hero-content>:nth-child(6){animation-delay:.5s}
+.hero-badge{display:inline-block;padding:6px 18px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px;margin-bottom:22px}
+.hero-title{font-size:clamp(32px,7vw,68px);font-weight:900;line-height:1.25;margin-bottom:14px}
+.gradient-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--mut);font-size:clamp(16px,2.4vw,20px);margin-bottom:30px}
+.hero-actions,.social-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-actions{margin-bottom:22px}
+.social-row{margin-bottom:34px}
+.btn-primary,.btn-secondary{padding:12px 28px;border-radius:14px;font-weight:800;font-size:16px;transition:.25s}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 26px #7c5cff55}
+.btn-secondary{border:1px solid var(--line);background:var(--card)}
+.social-btn{display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:700;transition:.25s}
+.social-btn img{width:22px;height:22px;object-fit:contain}
+.stats-row{display:flex;justify-content:center;gap:0;padding:16px 8px;border-radius:20px;background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);width:min(100%,460px);margin:0 auto}
+.stat-item{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:2px;padding:0 6px}
+.stat-item+.stat-item{border-inline-start:1px solid var(--line)}
+.stat-num,.stat-plus{font-size:clamp(24px,6vw,30px);font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-label{flex-basis:100%;text-align:center;color:var(--mut);font-size:14px;font-weight:700}
+.hero-scroll-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;color:var(--mut);font-size:13px}
+.scroll-arrow{animation:bounce 1.6s infinite}
+@keyframes bounce{50%{transform:translateY(7px)}}
+@media(max-width:600px),(max-height:700px){.hero-scroll-hint{display:none}}
+
+/* Sections */
+.reveal{opacity:0}
+.reveal.visible{opacity:1;animation:up .7s var(--d,0s) backwards}
+.section-goals,.section-games,.section-videos,.section-about{padding:clamp(56px,9vw,90px) 0}
+.section-games{background:linear-gradient(180deg,transparent,var(--card),transparent)}
+.section-container{max-width:1200px;margin:auto;padding:0 20px}
+.section-header{text-align:center;margin-bottom:clamp(28px,5vw,46px)}
+.section-tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--tag);background:color-mix(in srgb,var(--b) 14%,transparent);padding:4px 14px;border-radius:99px;margin-bottom:10px}
+.section-title{font-size:clamp(26px,4.5vw,42px);font-weight:900;line-height:1.4}
+.section-desc{color:var(--mut);margin-top:6px}
+.goals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px;max-width:900px;margin:auto}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+@media(max-width:560px){.about-grid{grid-template-columns:1fr 1fr;gap:12px}.about-card{padding:22px 12px!important}}
+.goal-card,.about-card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 24px;text-align:center;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card-glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:.3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#7c5cff2e,transparent 70%)}
+.card-icon-wrap,.about-icon{width:84px;height:84px;margin:0 auto 16px;border-radius:50%;overflow:hidden;background:var(--card2);border:2px solid var(--line)}
+.card-icon-wrap img,.about-icon img{width:100%;height:100%;object-fit:cover}
+.goal-card h3,.about-card h3{font-size:20px;font-weight:900;margin-bottom:8px;position:relative}
+.goal-card p,.about-card p{color:var(--mut);position:relative;overflow-wrap:anywhere}
+.about-card a{color:var(--tag);font-weight:700}
+.card-tag{display:inline-block;margin-top:16px;padding:4px 14px;border-radius:99px;background:var(--card2);font-size:13px;font-weight:700;position:relative}
+
+/* Games + Videos */
+.search-wrap{max-width:480px;margin:0 auto 18px}
+.search-wrap input{width:100%;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:600 16px Cairo,sans-serif;outline:0;transition:.2s}
+.search-wrap input:focus{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 25%,transparent)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.chip{background:var(--card);border:1px solid var(--line);padding:6px 16px;border-radius:99px;font:700 13px Cairo,sans-serif;cursor:pointer;transition:.2s}
+.chip.on{background:var(--grad);border-color:transparent;color:#fff}
+.vgrid,.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px}
+.vcard,.gcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s;animation:up .5s calc(var(--i,0)*60ms) backwards}
+.vcard::after,.gcard::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:.3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),#7c5cff26,transparent 70%)}
+.vimg,.gimg{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--card2)}
+.vimg img,.gimg img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.vdur{position:absolute;bottom:8px;left:8px;background:#000c;color:#fff;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:700}
+.vbody,.gbody{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vbody h4,.gbody h4{font-size:16px;line-height:1.6}
+.gbody p{color:var(--mut);font-size:14px;flex:1}
+.vmeta{color:var(--mut);font-size:13px;flex:1}
+.vbtn,.gbtn{align-self:flex-start;background:var(--grad);color:#fff;padding:7px 16px;border-radius:10px;font-weight:700;font-size:14px}
+.no-results{display:none;text-align:center;padding:40px;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:20px;grid-column:1/-1}
+.sk{height:250px;border-radius:var(--r);background:linear-gradient(90deg,var(--card),var(--card2),var(--card));background-size:200% 100%;animation:sh 1.4s linear infinite}
+
+/* Footer + Back to top */
+.footer{border-top:1px solid var(--line);padding:40px 20px calc(40px + env(safe-area-inset-bottom));background:var(--foot)}
+.footer-inner{max-width:1200px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.footer-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.footer-brand img{width:36px;height:36px;border-radius:50%}
+.footer-links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.footer-links a{padding:8px 18px;border-radius:12px;background:var(--card2);font-weight:700;transition:.2s}
+.footer-copy{color:var(--mut);font-size:14px}
+.footer-copy span{color:var(--tag);font-weight:800}
+.back-to-top{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:22px;width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:20px;cursor:pointer;z-index:900;opacity:0;visibility:hidden;transform:translateY(14px);transition:.3s;box-shadow:0 8px 22px #7c5cff66}
+.back-to-top.show{opacity:1;visibility:visible;transform:none}
+
+/* Hover فقط للأجهزة اللي فيها ماوس */
+@media(hover:hover){
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px #7c5cff77}
+.btn-secondary:hover,.social-btn:hover{transform:translateY(-3px);border-color:var(--a)}
+.social-btn.discord:hover{background:#5865f2;border-color:#5865f2;color:#fff}
+.social-btn.yt:hover{background:#f00;border-color:#f00;color:#fff}
+.goal-card:hover,.about-card:hover{transform:translateY(-6px);border-color:#7c5cff80;box-shadow:var(--sh)}
+.goal-card:hover .card-glow,.vcard:hover::after,.gcard:hover::after{opacity:1}
+.vcard:hover,.gcard:hover{transform:translateY(-6px);border-color:#7c5cff88;box-shadow:var(--sh)}
+.vcard:hover img,.gcard:hover img{transform:scale(1.07)}
+.footer-links a:hover{background:var(--a);color:#fff}
+.chip:hover{border-color:var(--a)}
+}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}.reveal{opacity:1}html{scroll-behavior:auto}}
+
+/* ===== لوحة التحكم ===== */
+.ao{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:#000a;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ao.open{display:flex;animation:fade .2s}
+.ap{position:relative;display:flex;flex-direction:column;width:min(980px,100%);height:min(720px,100%);background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px #0008;font-family:Cairo,sans-serif;direction:rtl;animation:pup .3s}
+@keyframes pup{from{opacity:0;transform:translateY(20px) scale(.98)}}
+.ap input,.ap textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font:600 14px Cairo,sans-serif;outline:0;transition:.2s}
+.ap input:focus,.ap textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 25%,transparent)}
+.ap textarea{resize:vertical}
+.ap h3{font-size:18px}
+.ap-btn{background:var(--grad);color:#fff;border:0;border-radius:10px;padding:10px 20px;font:700 14px Cairo,sans-serif;cursor:pointer;transition:.2s;white-space:nowrap}
+.ap-btn:disabled{opacity:.6;cursor:wait}
+.ap-btn.dng{background:#e5484d}
+.ap-s{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:700 13px Cairo,sans-serif;cursor:pointer;white-space:nowrap}
+.ap-x{background:var(--card2);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;cursor:pointer;margin-inline-start:6px}
+.ap-x-abs{position:absolute;top:14px;left:14px;margin:0}
+.ib{background:none;border:0;width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:15px}
+.ib:hover{background:var(--card2)}
+.ap-login{margin:auto;width:min(340px,100%);padding:28px 22px;text-align:center}
+.ap-lock{font-size:40px}
+.ap-sub{color:var(--mut);font-size:14px;margin:4px 0 16px}
+.pw{display:flex;gap:6px;margin-bottom:12px}
+.ap-err{color:#ff6b6b;min-height:24px;margin-top:10px;font-size:14px}
+.ap-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e5484d;margin-inline-start:6px}
+.dot.ok{background:#30a46c}
+.ap-tabs{display:flex;gap:6px;padding:10px 18px;overflow-x:auto;border-bottom:1px solid var(--line);flex-shrink:0}
+.ap-tabs button{background:var(--card2);border:0;padding:8px 14px;border-radius:10px;font:700 13px Cairo,sans-serif;cursor:pointer;white-space:nowrap}
+.ap-tabs button b{background:#0003;padding:0 7px;border-radius:99px;margin-inline-start:4px;font-size:11px}
+.ap-tabs button.on{background:var(--a);color:#fff}
+.ap-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.ap-col{min-height:0;overflow:auto;padding:16px 18px}
+.ap-list-col{border-inline-end:1px solid var(--line)}
+.ap-tools{display:flex;gap:8px;margin-bottom:12px}
+.ap-list{display:flex;flex-direction:column;gap:8px}
+.ap-item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);padding:8px 10px;border-radius:12px}
+.ap-item.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,transparent)}
+.ap-item>img{width:52px;height:36px;object-fit:cover;border-radius:8px;flex-shrink:0;background:var(--card2)}
+.ap-n{min-width:52px;text-align:center;font-size:18px;color:var(--tag)}
+.ap-it{flex:1;min-width:0}
+.ap-it strong,.ap-it small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-it small{color:var(--mut);font-size:12px}
+.ap-ac{display:flex;flex-shrink:0}
+.ap-fh{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ap-back{display:none}
+.f{display:block;margin-bottom:14px;font-size:13px;font-weight:700}
+.f>span{display:block;margin-bottom:5px}
+.f input,.f textarea{font-weight:600}
+.ap-imgrow{display:flex;gap:8px;margin-top:8px}
+.ap-file{background:var(--card2);border:1px solid var(--line);padding:8px 14px;border-radius:10px;cursor:pointer;font:700 13px Cairo,sans-serif}
+.ap-prev{max-width:160px;max-height:100px;border-radius:10px;margin-top:10px;border:1px solid var(--line)}
+.ap-row{display:flex;gap:8px;position:sticky;bottom:-16px;padding:12px 0;background:var(--bg2)}
+.cf{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#0009;padding:16px}
+.cf>div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(320px,100%);text-align:center;animation:pup .2s}
+.cf p{margin-bottom:16px;font-weight:700}
+.cf .ap-row{position:static;justify-content:center;padding:0}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#1f1f2e;color:#fff;border:1px solid #ffffff22;padding:10px 20px;border-radius:12px;font:700 14px Cairo,sans-serif;z-index:10001;animation:up .3s;max-width:90vw;text-align:center}
+.toast.bad{background:#7f1d1d}
+@media(max-width:760px){
+.ao{padding:0}
+.ap{height:100%;border-radius:0;border:0}
+.ap-body{display:block;overflow:auto}
+.ap-col{overflow:visible;padding:14px}
+.ap-list-col{border:0}
+.ap[data-v=list] .ap-form-col,.ap[data-v=form] .ap-list-col{display:none}
+.ap-back{display:inline-block}
+.ap input,.ap textarea{font-size:16px}
+.ap-row{bottom:0}
+}
+
+/* ===== Design v2 ===== */
+:root{--hh:74px}
+.stats-row[hidden]{display:none}
+.scroll-progress{box-shadow:0 0 12px var(--b)}
+/* هيدر عايم */
+header{padding:10px 14px 0;border:0}
+.header-inner{height:64px;padding:0 14px;border:1px solid transparent;border-radius:18px;transition:.3s}
+header.scrolled{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+header.scrolled .header-inner{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-color:var(--line);box-shadow:0 10px 40px #0004}
+/* هيرو */
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--a) 14%,transparent);border-color:color-mix(in srgb,var(--a) 40%,transparent)}
+.hero-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#30e08a;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #30e08a99}70%,100%{box-shadow:0 0 0 10px #0000}}
+.hero-title{letter-spacing:-.5px}
+.gradient-text{background-image:linear-gradient(90deg,var(--a),var(--b),#ff5ca8,var(--a));background-size:300% 100%;animation:shift 6s linear infinite}
+@keyframes shift{to{background-position:-300% 0}}
+.btn-primary,.admin-btn{position:relative;overflow:hidden}
+.btn-primary::after,.admin-btn::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;background:linear-gradient(100deg,transparent,#fff6,transparent);transform:skewX(-20deg);transition:left .6s}
+.btn-primary:hover::after,.admin-btn:hover::after{left:130%}
+/* عدادات كتايلز */
+.stats-row{gap:12px;background:none;border:0;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none;width:min(100%,520px)}
+.stat-item{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px 8px;transition:.3s}
+.stat-item+.stat-item{border-inline-start:1px solid var(--line)}
+/* عناوين */
+.section-title::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--grad);margin:12px auto 0}
+.section-tag{border:1px solid color-mix(in srgb,var(--b) 30%,transparent)}
+.search-wrap input{border-radius:99px;padding-inline:24px}
+/* كروت */
+.goal-card,.about-card,.vcard,.gcard{background:linear-gradient(180deg,var(--card2),var(--card))}
+.card-icon-wrap,.about-icon{border:0;padding:3px;background:var(--grad);box-shadow:0 10px 30px color-mix(in srgb,var(--a) 40%,transparent)}
+.card-icon-wrap img,.about-icon img{border-radius:50%;background:var(--bg2)}
+.vimg::before,.gimg::before{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(transparent,#0006);z-index:1;pointer-events:none}
+.vdur{z-index:2}
+.vimg::after{content:"▶";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:18px;opacity:0;transform:scale(.6);transition:.3s;z-index:2;box-shadow:0 8px 24px #7c5cff88}
+.vmeta span{display:inline-block;background:color-mix(in srgb,var(--b) 14%,transparent);color:var(--tag);padding:2px 12px;border-radius:99px;font-weight:700}
+@media(hover:hover){
+.stat-item:hover{transform:translateY(-4px);border-color:var(--a)}
+.goal-card:hover,.about-card:hover,.vcard:hover,.gcard:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--a) 55%,transparent),0 22px 50px color-mix(in srgb,var(--a) 25%,transparent)}
+.vcard:hover .vimg::after{opacity:1;transform:none}
+}
+.footer::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--grad);opacity:.7}
+/* سحب وإفلات */
+.dz{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:18px 12px;border:2px dashed var(--line);border-radius:14px;background:var(--card);cursor:pointer;transition:.2s;font-size:13px}
+.dz:hover,.ap-form-col.drag .dz{border-color:var(--a);background:color-mix(in srgb,var(--a) 10%,transparent)}
+.dz small{color:var(--mut);font-weight:600}
+.dz .ap-prev{margin-top:8px}
+.ap-form-col.drag{outline:2px dashed var(--a);outline-offset:-6px}
+/* مشغّل الألعاب */
+.pl{position:fixed;inset:0;z-index:10002;display:flex;flex-direction:column;background:var(--bg)}
+.pl[hidden],.pl-st[hidden]{display:none}
+.pl-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--bg2);border-bottom:1px solid var(--line);flex-shrink:0}
+.pl-bar b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.pl-bar span{display:flex;gap:6px;flex-shrink:0}
+.pl-bar button{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font:700 13px Cairo,sans-serif;cursor:pointer}
+.pl iframe{flex:1;width:100%;border:0;background:#000}
+.pl-st{position:absolute;inset:60px 0 0;display:grid;place-items:center;font-weight:700;pointer-events:none}
+</style>
+<noscript><style>.reveal{opacity:1}</style></noscript>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="particles" id="particles" aria-hidden="true"></div>
+
+<header id="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <img class="logo-img" src="img/Acartoonst.png" alt="logo" width="38" height="38">
+      <a class="logo-text" href="#">MOHAND WORLD</a>
+    </div>
+    <nav class="navbar" aria-label="القائمة الرئيسية">
+      <a href="#youtube" class="nav-link">🎯 اهداف القناه</a>
+      <a href="#data" class="nav-link">🎮 العاب</a>
+      <div class="dropdown" id="videoDropdown">
+        <button class="nav-link dropdown-toggle" id="dropdownToggle" aria-haspopup="true" aria-expanded="false">🎬 فيديوهاتي ▾</button>
+        <div class="dropdown-menu" id="dropdownMenu">
+          <a href="#videos">📹 الفيديوهات</a>
+          <a href="https://www.youtube.com/@rip_mogogo/shorts" target="_blank" rel="noopener">⚡ Shorts</a>
+        </div>
+      </div>
+      <a href="#about" class="nav-link">📺 عن القناة</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" aria-label="تغيير الوضع"></button>
+    <button class="admin-btn" id="adminBtn">⚙️ لوحة التحكم</button>
+    <button class="icon-btn hamburger" id="hamburger" aria-label="القائمة" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#youtube" class="mob-link">🎯 اهداف القناه</a>
+  <a href="#data" class="mob-link">🎮 العاب</a>
+  <button class="mob-link" id="mobileDropdownToggle" aria-expanded="false">🎬 فيديوهاتي ▾</button>
+  <div class="mobile-submenu" id="mobileSubmenu">
+    <a href="#videos" class="mob-link">📹 الفيديوهات</a>
+    <a href="https://www.youtube.com/@rip_mogogo/shorts" target="_blank" rel="noopener" class="mob-link">⚡ Shorts</a>
+  </div>
+  <a href="#about" class="mob-link">📺 عن القناة</a>
+  <button class="mob-link" id="mobAdminBtn">⚙️ لوحة التحكم</button>
+</div>
+
+<main>
+<section class="hero" id="index">
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌟 يوتيوبر متواضع</div>
+    <h1 class="hero-title">هبقا مشهور<br><span class="gradient-text">في يوم من الأيام 😶</span></h1>
+    <p class="hero-sub">اهلاً بيك في عالم مهند</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#foont">💬 تواصل معايا</a>
+      <a class="btn-secondary" href="#youtube">🎯 اعرف أكتر</a>
+    </div>
+    <div class="social-row">
+      <a href="https://discord.com/invite/rxneXG2PxS" target="_blank" rel="noopener" class="social-btn discord"><img src="img/Untcitled.png" alt="" width="22" height="22"><span>Discord</span></a>
+      <a href="https://www.youtube.com/channel/UC5K3eI5ts9hk-2v-CIsWUhQ" target="_blank" rel="noopener" class="social-btn yt"><img src="img/Untitled.png" alt="" width="22" height="22"><span>YouTube</span></a>
+    </div>
+    <div class="stats-row" hidden></div>
+  </div>
+  <div class="hero-scroll-hint"><span>اسكرول للأسفل</span><div class="scroll-arrow">↓</div></div>
+</section>
+
+<section class="section-goals" id="youtube">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">Channel Goals</span>
+      <h2 class="section-title">اهداف القناه 🎯</h2>
+      <p class="section-desc">رحلتي ورسالتي لكل من يتابعني</p>
+    </div>
+    <div class="goals-grid">
+      <article class="goal-card reveal">
+        <div class="card-glow"></div>
+        <div class="card-icon-wrap"><img src="img/Luffy.png" alt="هدف" loading="lazy"></div>
+        <h3>الهدف المحدد من القناه</h3>
+        <p>هدفي في القناه هو اني اسعد كل شخص مكتئب بمقطع فيديو واتمنى لكم السعادة دائماً</p>
+        <div class="card-tag">💙 السعادة</div>
+      </article>
+      <article class="goal-card reveal">
+        <div class="card-glow"></div>
+        <div class="card-icon-wrap"><img src="img/Untiddtled.png" alt="دعم" loading="lazy"></div>
+        <h3>هدفي في القناه</h3>
+        <p>انكم تدعموني وده بيفرق معايا جداً كل كلمة حلوه في تعليق بتخليني استمر اكتر واكتر</p>
+        <div class="card-tag">❤️ الدعم</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section-games" id="data">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">Mini Games</span>
+      <h2 class="section-title">العاب 🎮</h2>
+      <p class="section-desc">العب وتسلى مع ألعابي الصغيرة</p>
+    </div>
+    <div class="games-grid" id="gamesGrid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  </div>
+</section>
+
+<section class="section-videos" id="videos">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">My Videos</span>
+      <h2 class="section-title">فيديوهاتي 🎬</h2>
+      <p class="section-desc">كل الفيديوهات في مكان واحد</p>
+    </div>
+    <div class="search-wrap"><input type="search" id="searchInput" autocomplete="off" placeholder="🔍 ابحث عن فيديو..." aria-label="بحث في الفيديوهات"></div>
+    <div class="chips" id="chips"></div>
+    <div class="vgrid" id="videoGrid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+    <div class="no-results" id="noResults">😕 مفيش نتايج للبحث ده</div>
+  </div>
+</section>
+
+<section class="section-about" id="about">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">About</span>
+      <h2 class="section-title">لمحة عن القناه 📺</h2>
+    </div>
+    <div class="about-grid">
+      <article class="about-card reveal"><div class="about-icon"><img src="img/Usntitled.png" alt="" loading="lazy"></div><h3>MOGOGO</h3><p>ناديني بـ موجو</p></article>
+      <article class="about-card reveal"><div class="about-icon"><img src="img/Unstitled.png" alt="" loading="lazy"></div><h3>البريد</h3><p><a href="mailto:mm3350493@gmail.com">mm3350493@gmail.com</a></p></article>
+      <article class="about-card reveal"><div class="about-icon"><img src="img/Untitaaled.png" alt="" loading="lazy"></div><h3>MOHAND WORLD</h3><p>بداية القناه: 10/1/2022</p></article>
+      <article class="about-card reveal"><div class="about-icon"><img src="img/Acartoonst.png" alt="" loading="lazy"></div><h3>صورة القناه</h3><p>إن شاء الله استمر بفضل ربنا</p></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" id="foont">
+  <div class="footer-inner">
+    <div class="footer-brand"><img src="img/Acartoonst.png" alt="logo" width="36" height="36"><span>MOHAND WORLD</span></div>
+    <div class="footer-links">
+      <a href="https://www.youtube.com/channel/UC5K3eI5ts9hk-2v-CIsWUhQ" target="_blank" rel="noopener">📺 YouTube</a>
+      <a href="https://discord.com/invite/rxneXG2PxS" target="_blank" rel="noopener">💬 Discord</a>
+    </div>
+    <p class="footer-copy">Copyright © 2026 <span>MOGOGO</span> ❤️</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="للأعلى">↑</button>
+
+<!-- ===== سكريبت الواجهة (شغال حتى لو Firebase وقع) ===== -->
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
+  const header = $('#header'), bar = $('#scrollProgress'), btt = $('#backToTop');
+
+  /* سكرول */
+  let tick = 0;
+  const onScroll = () => { if (tick) return; tick = requestAnimationFrame(() => {
+    tick = 0;
+    const h = root.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+    header.classList.toggle('scrolled', scrollY > 30);
+    btt.classList.toggle('show', scrollY > 500);
+  }); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  btt.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* لايت / دارك */
+  const tb = $('#themeBtn'), meta = $('meta[name=theme-color]');
+  const setTheme = (t, save) => {
+    root.dataset.theme = t; meta.content = t === 'light' ? '#f5f6fb' : '#0b0b14';
+    tb.setAttribute('aria-label', t === 'light' ? 'الوضع الداكن' : 'الوضع الفاتح');
+    if (save) try { localStorage.setItem('theme', t); } catch (e) {}
+  };
+  setTheme(root.dataset.theme);
+  tb.addEventListener('click', () => {
+    root.classList.add('tt'); setTimeout(() => root.classList.remove('tt'), 450);
+    tb.classList.remove('spin'); void tb.offsetWidth; tb.classList.add('spin');
+    setTheme(root.dataset.theme === 'light' ? 'dark' : 'light', true);
+  });
+
+  /* الجزيئات */
+  const pc = $('#particles');
+  if (pc && !matchMedia('(prefers-reduced-motion:reduce)').matches)
+    for (let i = 0, n = innerWidth < 700 ? 12 : 24; i < n; i++) {
+      const s = document.createElement('span'), z = Math.random() * 4 + 2;
+      s.style.cssText = `left:${Math.random() * 100}%;width:${z}px;height:${z}px;animation-duration:${Math.random() * 14 + 10}s;animation-delay:-${Math.random() * 20}s`;
+      pc.appendChild(s);
+    }
+
+  /* القوائم */
+  const dd = $('#videoDropdown'), dt = $('#dropdownToggle');
+  const setDd = o => { dd.classList.toggle('open', o); dt.setAttribute('aria-expanded', o); };
+  dt.addEventListener('click', e => { e.stopPropagation(); setDd(!dd.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) setDd(false); });
+  dd.addEventListener('click', e => { if (e.target.closest('a')) setDd(false); });
+
+  const hb = $('#hamburger'), mm = $('#mobileMenu'), sub = $('#mobileSubmenu'), mdt = $('#mobileDropdownToggle');
+  const setMenu = o => { hb.classList.toggle('active', o); mm.classList.toggle('open', o); hb.setAttribute('aria-expanded', o); };
+  hb.addEventListener('click', () => setMenu(!mm.classList.contains('open')));
+  mdt.addEventListener('click', () => mdt.setAttribute('aria-expanded', sub.classList.toggle('open')));
+  mm.addEventListener('click', e => { if (e.target.closest('a') || e.target.id === 'mobAdminBtn') setMenu(false); });
+  document.addEventListener('click', e => { if (mm.classList.contains('open') && !mm.contains(e.target) && !hb.contains(e.target)) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); setDd(false); } });
+  addEventListener('resize', () => { if (innerWidth > 820) setMenu(false); });
+
+  /* ظهور العناصر عند السكرول (ستاجر داخل كل مجموعة) */
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('visible'); io.unobserve(en.target);
+  }), { threshold: .12 });
+  $$('.reveal').forEach(el => { el.style.setProperty('--d', [...el.parentElement.children].indexOf(el) * 80 + 'ms'); io.observe(el); });
+
+  /* اللينك النشط */
+  const links = $$('.nav-link[href^="#"]');
+  const so = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['youtube', 'data', 'videos', 'about'].forEach(id => { const s = document.getElementById(id); if (s) so.observe(s); });
+
+  /* إضاءة الكروت بالماوس */
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    const c = e.target.closest && e.target.closest('.goal-card,.gcard,.vcard'); if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+  }, { passive: true });
+
+  /* صورة بديلة لو الصورة مش لاقياها */
+  const PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><rect width="160" height="90" fill="#2a2a45"/><text x="80" y="54" font-size="28" text-anchor="middle">🖼️</text></svg>');
+  document.addEventListener('error', e => { const i = e.target; if (i.tagName === 'IMG' && !i.dataset.f) { i.dataset.f = 1; i.src = PH; } }, true);
+})();
+</script>
+
+<!-- ===== Firebase + لوحة التحكم ===== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, get, onValue, push, set, update, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAEl3TpRwFaUpznvfm8OonrTuHlZ5cgxw0",
+  authDomain: "mohand-world.firebaseapp.com",
+  databaseURL: "https://mohand-world-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "mohand-world",
+  storageBucket: "mohand-world.firebasestorage.app",
+  messagingSenderId: "1070264554782",
+  appId: "1:1070264554782:web:7326e3dfe2e90acba3250f"
+};
+const PW_HASH = "9a6870bdd4da530319ad17b20a58fc780e8410678070719a9cf67ea462b1c4de";
+const sha256 = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
+let unlocked = sessionStorage.getItem("adm") === PW_HASH;
+
+const db = getDatabase(initializeApp(firebaseConfig));
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = u => /^\s*(javascript|vbscript|data):/i.test(u || "") ? "#" : (u || "#");
+const list = (o, asc) => Object.entries(o || {}).map(([id, v]) => ({ id, ...v }))
+  .sort((a, b) => asc ? (a.createdAt || 0) - (b.createdAt || 0) : (b.createdAt || 0) - (a.createdAt || 0));
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+
+const SCHEMA = {
+  videos: { title: "🎬 فيديوهات", fields: [
+    { k: "title", l: "عنوان الفيديو", r: 1 },
+    { k: "link", l: "رابط الفيديو", t: "url", r: 1 },
+    { k: "thumb", l: "الصورة المصغرة", t: "img" },
+    { k: "duration", l: "المدة (مثال 7:14)" },
+    { k: "category", l: "التصنيف (مثال 🎮 ألعاب)" }
+  ]},
+  games: { title: "🎮 ألعاب وأدوات", fields: [
+    { k: "name", l: "الاسم", r: 1 },
+    { k: "html", l: "ملف اللعبة/الأداة (HTML)", t: "file" },
+    { k: "link", l: "أو لينك خارجي (لو مفيش ملف)", t: "url" },
+    { k: "img", l: "الصورة", t: "img" },
+    { k: "desc", l: "الوصف", t: "textarea" },
+    { k: "btn", l: "نص الزرار (مثال ▶ العب الآن)" }
+  ]},
+  stats: { title: "🔢 العدادات", fields: [
+    { k: "label", l: "الاسم (فيديو، أدوات، ألعاب...)", r: 1 },
+    { k: "value", l: "الرقم", t: "number", r: 1 }
+  ]}
+};
+const SEED = [
+  ["أفضل 10 ألعاب 2D لازم تلعبها في 2025 🔥", "https://youtu.be/ChkxDDOs6Z0", "img/توب العاب تودي.png", "7:14", "🎮 ألعاب"],
+  ["ليه لعبة Dead Rails فقدت شهرتها كلعبة ؟", "https://youtu.be/Rm683qcQ3fs", "img/Dead Rails.png", "3:15", "🎮 ألعاب"],
+  ["عملت ذكاء اصطناعي من الصفر 🔥في أسبوع.. ChatGPT راح عليه خلاص؟ 💀🤖", "https://youtu.be/HwrqvaYJFwI", "img/AI.png", "4:16", "💻 تقني"],
+  ["اسئلة المتابعين الجزء التاني 😂 (فعاليات على 50 مليون كريدت)", "https://youtu.be/rMkJ6hiZjFY", "img/اسئلة المتابعين الجزء التاني.png", "24:08", "😂 ترفيه"],
+  ["خمن الكلمة وإلى هتموت 🔪💀", "https://youtu.be/skE3AXzdChI", "img/khamen elkelma.png", "5:55", "🎮 ألعاب"],
+  ["ليه التصميم المانيوال احسن من القوالب ؟ 🤔", "https://youtu.be/dOGlhgmNifE", "img/imمونتاe.png", "2:45", "🎨 تصميم"]
+];
+
+const D = { videos: {}, games: {}, stats: {} };
+const loaded = { videos: 0, games: 0, stats: 0 };
+let failed = false, tab = "videos", editId = null, search = "", cat = "", lq = "", view = "list", conn = false;
+let statsSeen = false, statsIO = null;
+const drawn = { v: 0, g: 0 };
+
+/* ---------- الموقع ---------- */
+const errBox = `<p class="empty">⚠️ مش قادر أحمّل البيانات، اتأكد من النت<br><button class="ap-s" style="margin-top:10px" onclick="location.reload()">🔄 إعادة المحاولة</button></p>`;
+function countUp(el, to) {
+  const t0 = performance.now();
+  const step = t => { const p = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function renderStats() {
+  const el = $(".stats-row"); if (!el || !loaded.stats) return;
+  const items = list(D.stats, true); el.hidden = !items.length; if (!items.length) return;
+  el.innerHTML = items.map(s => `<div class="stat-item"><span class="stat-num" data-v="${Number(s.value) || 0}">${statsSeen ? Number(s.value) || 0 : 0}</span><span class="stat-plus">+</span><span class="stat-label">${esc(s.label)}</span></div>`).join("");
+  statsIO?.disconnect();
+  if (!statsSeen) {
+    statsIO = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      statsIO.disconnect(); statsSeen = true;
+      el.querySelectorAll(".stat-num").forEach(n => countUp(n, +n.dataset.v));
+    }, { threshold: .4 });
+    statsIO.observe(el);
+  }
+}
+function renderGames() {
+  const el = $("#gamesGrid"); if (!el) return;
+  if (!loaded.games) { if (failed) el.innerHTML = errBox; return; }
+  const items = list(D.games), anim = !drawn.g; drawn.g = 1;
+  el.innerHTML = items.length ? items.map((g, i) => `
+    <a class="gcard" style="${anim ? `--i:${Math.min(i, 8)}` : "animation:none"}" ${g.hasFile ? `href="#play" data-play="${g.id}"` : `href="${esc(safeUrl(g.link))}" target="_blank" rel="noopener"`}>
+      <div class="gimg"><img src="${esc(g.img || "")}" alt="${esc(g.name)}" loading="lazy"></div>
+      <div class="gbody"><h4>${esc(g.name)}</h4><p>${esc(g.desc)}</p><span class="gbtn">${esc(g.btn || "▶ العب الآن")}</span></div>
+    </a>`).join("") : `<p class="empty">لسه مفيش حاجة هنا 👀</p>`;
+}
+function renderVideos() {
+  const el = $("#videoGrid"); if (!el) return;
+  if (!loaded.videos) { if (failed) el.innerHTML = errBox; return; }
+  const all = list(D.videos), q = search.trim().toLowerCase();
+  const cats = [...new Set(all.map(v => v.category).filter(Boolean))];
+  if (cat && !cats.includes(cat)) cat = "";
+  const ch = $("#chips");
+  if (ch) ch.innerHTML = cats.length > 1 ? [["", "الكل"], ...cats.map(c => [c, c])].map(([v, l]) => `<button class="chip${v === cat ? " on" : ""}" data-cat="${esc(v)}">${esc(l)}</button>`).join("") : "";
+  const items = all.filter(v => (v.title || "").toLowerCase().includes(q) && (!cat || v.category === cat));
+  const anim = !drawn.v; drawn.v = 1;
+  el.innerHTML = items.map((v, i) => `
+    <div class="vcard" style="${anim ? `--i:${Math.min(i, 8)}` : "animation:none"}">
+      <div class="vimg"><img src="${esc(v.thumb || "")}" alt="${esc(v.title)}" loading="lazy">${v.duration ? `<span class="vdur">${esc(v.duration)}</span>` : ""}</div>
+      <div class="vbody"><h4>${esc(v.title)}</h4>
+        <div class="vmeta">${v.category ? `<span>${esc(v.category)}</span>` : ""}</div>
+        <a class="vbtn" href="${esc(safeUrl(v.link))}" target="_blank" rel="noopener">مشاهدة ▶</a></div>
+    </div>`).join("");
+  const nr = $("#noResults"); if (nr) nr.style.display = items.length ? "none" : "block";
+}
+const RENDER = { stats: renderStats, games: renderGames, videos: renderVideos };
+["videos", "games", "stats"].forEach(k =>
+  onValue(ref(db, k), s => { D[k] = s.val() || {}; loaded[k] = 1; RENDER[k](); if (isOpen()) refresh(); },
+    e => { console.error(k, e); if (!loaded[k]) { failed = true; RENDER[k](); } })
+);
+onValue(ref(db, ".info/connected"), s => { conn = !!s.val(); const d = $("#apConn"); if (d) d.className = "dot" + (conn ? " ok" : ""); });
+$("#searchInput")?.addEventListener("input", e => { search = e.target.value; renderVideos(); });
+$("#chips")?.addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) { cat = b.dataset.cat; renderVideos(); } });
+
+/* ---------- مشغّل الألعاب (ملفات HTML) ---------- */
+const cache = new Map(); let pend = null, cur = null;
+const pl = document.createElement("div");
+pl.className = "pl"; pl.hidden = true;
+pl.innerHTML = `<div class="pl-bar"><b id="plT"></b><span><button data-p="fs" aria-label="ملء الشاشة">⛶</button><button data-p="tab">↗ تبويب جديد</button><button data-p="x" aria-label="إغلاق">✕</button></span></div><div class="pl-st" id="plSt"></div><iframe id="plF" title="game" allow="fullscreen; gamepad; autoplay; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-modals allow-downloads"></iframe>`;
+document.body.appendChild(pl);
+const plF = $("#plF"), plSt = $("#plSt");
+plF.addEventListener("load", () => { if (cur && cur.html) plSt.hidden = true; });
+function closePlayer() {
+  pl.hidden = true; cur = null; plF.removeAttribute("srcdoc");
+  document.body.style.overflow = ""; if (document.fullscreenElement) document.exitFullscreen?.();
+}
+async function play(id) {
+  const g = D.games[id]; if (!g) return;
+  $("#plT").textContent = g.name || ""; plSt.hidden = false; plSt.textContent = "⏳ جاري التحميل...";
+  pl.hidden = false; document.body.style.overflow = "hidden"; cur = { id, html: null };
+  try {
+    let h = cache.get(id);
+    if (!h) { const s = await get(ref(db, `gamefiles/${id}`)); h = s.val()?.html; if (!h) throw new Error("الملف مش موجود"); cache.set(id, h); }
+    if (!cur || cur.id !== id) return;
+    cur.html = h; plF.srcdoc = h;
+  } catch (err) { plSt.textContent = "❌ " + err.message; }
+}
+pl.addEventListener("click", e => {
+  const b = e.target.closest("[data-p]"); if (!b) return;
+  const a = b.dataset.p;
+  if (a === "x") closePlayer();
+  else if (a === "fs") (pl.requestFullscreen || pl.webkitRequestFullscreen)?.call(pl);
+  else if (a === "tab" && cur?.html) window.open(URL.createObjectURL(new Blob([cur.html], { type: "text/html" })), "_blank");
+});
+document.addEventListener("click", e => { const a = e.target.closest("[data-play]"); if (a) { e.preventDefault(); play(a.dataset.play); } });
+addEventListener("keydown", e => { if (e.key === "Escape" && !pl.hidden) closePlayer(); });
+
+/* ---------- لوحة التحكم ---------- */
+const overlay = document.createElement("div");
+overlay.className = "ao";
+overlay.innerHTML = `<div class="ap" id="apBox" role="dialog" aria-modal="true" aria-label="لوحة التحكم"></div>`;
+document.body.appendChild(overlay);
+const isOpen = () => overlay.classList.contains("open");
+let lastFocus = null, fails = 0, lockUntil = 0;
+function openAdmin() { lastFocus = document.activeElement; overlay.classList.add("open"); document.body.style.overflow = "hidden"; renderPanel(); }
+function closeAdmin() { overlay.classList.remove("open"); document.body.style.overflow = ""; lastFocus?.focus?.(); }
+$("#adminBtn")?.addEventListener("click", openAdmin);
+$("#mobAdminBtn")?.addEventListener("click", openAdmin);
+addEventListener("keydown", e => {
+  if (e.key !== "Escape" || !isOpen()) return;
+  const c = $(".cf"); c ? c.querySelector("[data-n]").click() : closeAdmin();
+});
+
+let toastT;
+function toast(msg, bad) {
+  $(".toast")?.remove(); clearTimeout(toastT);
+  const t = document.createElement("div"); t.className = "toast" + (bad ? " bad" : ""); t.textContent = msg; t.setAttribute("role", "status");
+  document.body.appendChild(t); toastT = setTimeout(() => t.remove(), 2600);
+}
+const ask = msg => new Promise(res => {
+  const d = document.createElement("div"); d.className = "cf";
+  d.innerHTML = `<div role="alertdialog"><p>${esc(msg)}</p><div class="ap-row"><button class="ap-btn dng" data-y>🗑️ حذف</button><button class="ap-s" data-n>إلغاء</button></div></div>`;
+  d.onclick = e => { e.stopPropagation(); const y = e.target.closest("[data-y]"); if (y || e.target.closest("[data-n]") || e.target === d) { d.remove(); res(!!y); } };
+  $("#apBox").appendChild(d); d.querySelector("[data-n]").focus();
+});
+const setView = v => { view = v; const b = $("#apBox"); if (b) b.dataset.v = v; };
+
+function renderPanel() {
+  const box = $("#apBox");
+  if (!unlocked) {
+    box.removeAttribute("data-v");
+    box.innerHTML = `<button class="ap-x ap-x-abs" data-act="close" aria-label="إغلاق">✕</button>
+      <div class="ap-login"><div class="ap-lock">🔐</div><h3>لوحة التحكم</h3><p class="ap-sub">اكتب الباسورد عشان تدخل</p>
+        <div class="pw"><input type="password" id="apPw" placeholder="الباسورد" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" value=""><button type="button" class="ib" data-act="eye" aria-label="إظهار الباسورد">👁️</button></div>
+        <button class="ap-btn" data-act="login" style="width:100%">دخول</button><p class="ap-err" id="apErr" role="alert"></p></div>`;
+    setTimeout(() => { const p = $("#apPw"); if (p) { p.value = ""; p.focus(); } }, 60);
+    return;
+  }
+  const S = SCHEMA[tab];
+  box.dataset.v = view;
+  box.innerHTML = `
+    <div class="ap-head"><h3>⚙️ لوحة التحكم <i class="dot${conn ? " ok" : ""}" id="apConn" title="حالة الاتصال"></i></h3>
+      <div><button class="ap-s" data-act="logout">خروج</button><button class="ap-x" data-act="close" aria-label="إغلاق">✕</button></div></div>
+    <div class="ap-tabs" role="tablist">${Object.entries(SCHEMA).map(([k, v]) => `<button role="tab" aria-selected="${k === tab}" data-tab="${k}" class="${k === tab ? "on" : ""}">${v.title}<b>${Object.keys(D[k]).length}</b></button>`).join("")}</div>
+    <div class="ap-body">
+      <section class="ap-col ap-list-col">
+        <div class="ap-tools"><input id="apQ" type="search" autocomplete="off" placeholder="🔍 بحث..." value="${esc(lq)}" aria-label="بحث"><button class="ap-btn" data-act="new">➕ جديد</button></div>
+        <div id="apList" class="ap-list"></div>
+      </section>
+      <section class="ap-col ap-form-col"><form id="apForm" novalidate autocomplete="off">
+        <div class="ap-fh"><button type="button" class="ap-s ap-back" data-act="back">→ رجوع</button><h4 id="apFormTitle"></h4></div>
+        ${S.fields.map(f => {
+          if (f.t === "textarea") return `<label class="f"><span>${f.l}</span><textarea name="${f.k}" rows="3" maxlength="300"></textarea></label>`;
+          if (f.t === "file") return `<div class="f"><span>${f.l}</span><label class="dz"><input type="file" accept=".html,.htm,text/html" hidden><b id="dzHtmlT">📄 اسحب ملف HTML هنا أو اضغط للرفع</b><small>ملف واحد فيه كل حاجة (لحد 3MB)</small></label><button type="button" class="ap-s" data-act="rmhtml" id="rmHtml" style="margin-top:8px" hidden>مسح الملف</button></div>`;
+          if (f.t === "img") return `<div class="f"><span>${f.l}</span><label class="dz"><input type="file" accept="image/*" hidden><b>🖼️ اسحب الصورة هنا أو اضغط للرفع</b><small>أو الصق صورة (Ctrl+V)</small><img class="ap-prev" data-prev="${f.k}" alt="" hidden></label>
+            <input name="${f.k}" dir="ltr" placeholder="أو الصق رابط الصورة" style="margin-top:8px"><button type="button" class="ap-s" data-act="rmimg" data-for="${f.k}" style="margin-top:8px">مسح الصورة</button></div>`;
+          return `<label class="f"><span>${f.l}${f.r ? " *" : ""}</span><input name="${f.k}" type="${f.t === "number" ? "number" : "text"}"${f.t === "url" ? ' dir="ltr"' : ""}${f.t === "number" ? ' inputmode="numeric" min="0"' : ""}></label>`;
+        }).join("")}
+        <div class="ap-row"><button class="ap-btn" type="submit" id="apSave">💾 حفظ</button><button type="button" class="ap-s" data-act="cancel">إلغاء</button></div>
+      </form></section>
+    </div>`;
+  renderList(); fillForm();
+}
+function refresh() {
+  if (!unlocked) return;
+  renderList();
+  $$("[data-tab]").forEach(b => { const n = b.querySelector("b"); if (n) n.textContent = Object.keys(D[b.dataset.tab]).length; });
+}
+function subOf(it) {
+  if (tab === "videos") return [it.category, it.duration].filter(Boolean).join(" • ") || host(it.link);
+  if (tab === "games") return it.hasFile ? "📄 " + (it.fileName || "ملف HTML") : (it.desc || host(it.link));
+  return "";
+}
+function renderList() {
+  const el = $("#apList"); if (!el) return;
+  const q = lq.trim().toLowerCase(), isS = tab === "stats";
+  const all = list(D[tab], isS);
+  const items = all.filter(it => !q || `${it.title || it.name || it.label || ""} ${it.category || ""}`.toLowerCase().includes(q));
+  el.innerHTML = items.length ? items.map(it => {
+    const th = it.thumb || it.img;
+    return `<div class="ap-item${it.id === editId ? " on" : ""}">
+      ${isS ? `<b class="ap-n">${esc(it.value)}</b>` : `<img src="${esc(th || "")}" alt="" ${th ? "" : "hidden"}>`}
+      <div class="ap-it"><strong>${esc(it.title || it.name || it.label || "(بدون اسم)")}</strong><small>${esc(subOf(it))}</small></div>
+      <div class="ap-ac">${isS ? `<button class="ib" data-act="up" data-id="${it.id}" aria-label="لفوق">↑</button><button class="ib" data-act="dn" data-id="${it.id}" aria-label="لتحت">↓</button>` : ""}
+        <button class="ib" data-act="edit" data-id="${it.id}" aria-label="تعديل">✏️</button><button class="ib" data-act="del" data-id="${it.id}" aria-label="حذف">🗑️</button></div>
+    </div>`;
+  }).join("") : `<p class="empty">${q ? "مفيش نتايج" : "فاضي"}</p>`;
+  if (tab === "videos" && !all.length) el.innerHTML += `<button class="ap-s" data-act="seed">⬇️ استيراد الفيديوهات القديمة (6)</button>`;
+}
+const curItem = () => editId ? D[tab][editId] || {} : {};
+function showFile(it) {
+  const t = $("#dzHtmlT"), r = $("#rmHtml"); if (!t) return;
+  const has = pend === "remove" ? null : pend || (it && it.hasFile ? { name: it.fileName, size: it.fileSize } : null);
+  t.textContent = has ? `✅ ${has.name || "ملف"} (${Math.round((has.size || 0) / 1024)} KB)` : "📄 اسحب ملف HTML هنا أو اضغط للرفع";
+  r.hidden = !has;
+}
+async function takeFile(file) {
+  const f = $("#apForm"); if (!file || !f) return;
+  try {
+    if (/\.html?$/i.test(file.name) || file.type === "text/html") {
+      if (tab !== "games") return toast("⚠️ ملفات HTML بتتضاف من تاب الألعاب", 1);
+      if (file.size > 3 * 1024 * 1024) return toast("⚠️ الملف أكبر من 3MB", 1);
+      pend = { name: file.name, size: file.size, text: await file.text() };
+      const nm = f.elements["name"];
+      if (nm && !nm.value.trim()) nm.value = file.name.replace(/\.html?$/i, "").replace(/[-_]+/g, " ");
+      showFile(curItem()); toast("✅ تم اختيار الملف");
+    } else if (file.type.startsWith("image/")) {
+      const k = SCHEMA[tab].fields.find(x => x.t === "img")?.k;
+      if (!k) return toast("⚠️ التاب ده مفيهوش صور", 1);
+      const d = await compress(file); f.elements[k].value = d; setPrev(k, d);
+    } else toast("⚠️ نوع الملف مش مدعوم", 1);
+  } catch { toast("❌ الملف ده مش مدعوم", 1); }
+}
+function setPrev(k, v) { const p = $(`[data-prev="${k}"]`); if (p) { p.src = v || ""; p.hidden = !v; } }
+function fillForm() {
+  const f = $("#apForm"); if (!f) return;
+  const it = editId ? D[tab][editId] || {} : {};
+  f.reset(); pend = null;
+  SCHEMA[tab].fields.forEach(x => { if (x.t === "file") return; f.elements[x.k].value = it[x.k] ?? ""; if (x.t === "img") setPrev(x.k, it[x.k]); });
+  showFile(it);
+  $("#apFormTitle").textContent = editId ? "✏️ تعديل" : "➕ إضافة جديد";
+  renderList();
+}
+function compress(file, max = 480) {
+  return new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const r = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); res(c.toDataURL("image/webp", 0.85));
+    };
+    img.onerror = rej; img.src = u;
+  });
+}
+
+overlay.addEventListener("click", async e => {
+  if (e.target === overlay) return closeAdmin();
+  const tb = e.target.closest("[data-tab]");
+  if (tb) { tab = tb.dataset.tab; editId = null; lq = ""; view = "list"; return renderPanel(); }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act, id = b.dataset.id;
+  try {
+    if (act === "close") closeAdmin();
+    else if (act === "eye") { const p = $("#apPw"); p.type = p.type === "password" ? "text" : "password"; }
+    else if (act === "logout") { unlocked = false; sessionStorage.removeItem("adm"); renderPanel(); }
+    else if (act === "login") {
+      if (Date.now() < lockUntil) { $("#apErr").textContent = "⏳ استنى شوية وجرب تاني"; return; }
+      const h = await sha256($("#apPw").value);
+      if (h === PW_HASH) { unlocked = true; fails = 0; sessionStorage.setItem("adm", h); renderPanel(); }
+      else if (++fails >= 3) { fails = 0; lockUntil = Date.now() + 10000; $("#apErr").textContent = "❌ محاولات كتير، استنى 10 ثواني"; }
+      else $("#apErr").textContent = "❌ الباسورد غلط";
+    }
+    else if (!unlocked) return;
+    else if (act === "new") { editId = null; setView("form"); fillForm(); $("#apForm").elements[SCHEMA[tab].fields[0].k].focus(); }
+    else if (act === "edit") { editId = id; setView("form"); fillForm(); }
+    else if (act === "cancel" || act === "back") { editId = null; setView("list"); fillForm(); }
+    else if (act === "rmhtml") { pend = editId && D.games[editId]?.hasFile ? "remove" : null; showFile(curItem()); }
+    else if (act === "rmimg") { const f = $("#apForm"); f.elements[b.dataset.for].value = ""; setPrev(b.dataset.for, ""); }
+    else if (act === "del") {
+      if (await ask("متأكد إنك عاوز تحذف العنصر ده؟")) { await remove(ref(db, `${tab}/${id}`)); if (tab === "games") { await remove(ref(db, `gamefiles/${id}`)); cache.delete(id); } if (editId === id) { editId = null; fillForm(); } toast("🗑️ تم الحذف"); }
+    }
+    else if (act === "up" || act === "dn") {
+      const arr = list(D.stats, true), i = arr.findIndex(x => x.id === id), j = act === "up" ? i - 1 : i + 1;
+      if (j < 0 || j >= arr.length) return;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+      const u = {}; arr.forEach((x, n) => u[`stats/${x.id}/createdAt`] = n + 1);
+      await update(ref(db), u);
+    }
+    else if (act === "seed") {
+      let t = Date.now();
+      for (const [title, link, thumb, duration, category] of SEED)
+        await set(push(ref(db, "videos")), { title, link, thumb, duration, category, createdAt: t++ });
+      toast("✅ تم الاستيراد");
+    }
+  } catch (err) { toast("❌ حصل خطأ: " + err.message, 1); }
+});
+overlay.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "apPw") $("[data-act=login]").click(); });
+overlay.addEventListener("input", e => {
+  if (e.target.id === "apQ") { lq = e.target.value; renderList(); return; }
+  const x = SCHEMA[tab].fields.find(f => f.k === e.target.name && f.t === "img");
+  if (x) setPrev(x.k, e.target.value.trim());
+});
+overlay.addEventListener("change", e => {
+  const fi = e.target.closest("input[type=file]"); if (!fi || !fi.files[0]) return;
+  takeFile(fi.files[0]); fi.value = "";
+});
+overlay.addEventListener("dragover", e => { e.preventDefault(); $(".ap-form-col")?.classList.add("drag"); });
+overlay.addEventListener("dragleave", e => { if (!e.relatedTarget || !overlay.contains(e.relatedTarget)) $(".ap-form-col")?.classList.remove("drag"); });
+overlay.addEventListener("drop", e => {
+  e.preventDefault(); $(".ap-form-col")?.classList.remove("drag");
+  if (unlocked) [...e.dataTransfer.files].forEach(takeFile);
+});
+document.addEventListener("paste", e => {
+  if (!isOpen() || !unlocked) return;
+  const im = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith("image/"));
+  if (im) { e.preventDefault(); takeFile(im); }
+});
+overlay.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!unlocked) return;
+  const f = e.target, data = {};
+  for (const x of SCHEMA[tab].fields) {
+    if (x.t === "file") continue;
+    const v = f.elements[x.k].value.trim();
+    if (x.r && !v) { toast(`⚠️ حقل "${x.l}" مطلوب`, 1); f.elements[x.k].focus(); return; }
+    data[x.k] = x.t === "number" ? Number(v) || 0 : v;
+  }
+  if (tab === "games" && !data.link && !(pend && pend !== "remove") && !(pend !== "remove" && editId && D.games[editId]?.hasFile)) { toast("⚠️ ارفع ملف HTML أو حط لينك", 1); return; }
+  const btn = $("#apSave"); btn.disabled = true; btn.textContent = "⏳ جاري الحفظ...";
+  try {
+    const id = editId || (tab === "games" ? push(ref(db, "games")).key : null);
+    let extra = {};
+    if (tab === "games") {
+      if (pend && pend !== "remove") {
+        await set(ref(db, `gamefiles/${id}`), { html: pend.text }); cache.delete(id);
+        extra = { hasFile: true, fileName: pend.name, fileSize: pend.size };
+      } else if (pend === "remove") {
+        await remove(ref(db, `gamefiles/${id}`)); cache.delete(id);
+        extra = { hasFile: null, fileName: null, fileSize: null };
+      }
+    }
+    if (editId) await update(ref(db, `${tab}/${editId}`), { ...data, ...extra });
+    else await set(id ? ref(db, `${tab}/${id}`) : push(ref(db, tab)), { ...data, ...extra, createdAt: Date.now() });
+    toast("✅ تم الحفظ");
+    editId = null; setView("list"); fillForm();
+  } catch (err) { toast("❌ فشل الحفظ: " + err.message, 1); }
+  finally { btn.disabled = false; btn.textContent = "💾 حفظ"; }
+});
+</script>
+</body>
+</html>
